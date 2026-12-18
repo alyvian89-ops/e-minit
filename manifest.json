@@ -1,0 +1,19 @@
+{
+  "name": "E-Minit — SK Koromoko",
+  "short_name": "E-Minit",
+  "description": "Portal Minit Mesyuarat Sekolah Kebangsaan Koromoko (Mod Online & Offline)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7f3",
+  "theme_color": "#147b70",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

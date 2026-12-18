@@ -1,0 +1,2442 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Minit — SK Koromoko</title>
+  <meta name="application-name" content="E-Minit">
+  <meta name="apple-mobile-web-app-title" content="E-Minit">
+  <meta name="theme-color" content="#147b70">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23147b70%22/%3E%3Cpath%20d%3D%22M18%2014h19l9%209v27a4%204%200%200%201-4%204H18a4%204%200%200%201-4-4V18a4%204%200%200%201%204-4z%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M37%2014v9h9%22%20fill%3D%22%23cce7dc%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2227%22%20width%3D%2216%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23b7d5cc%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23b7d5cc%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2241%22%20width%3D%2210%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23b7d5cc%22/%3E%3Cpath%20d%3D%22M46.5%2028.5l5%205-15%2015-6.5%201.5%201.5-6.5%2015-15z%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%23172b38%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M44%2031l5%205%22%20stroke%3D%22%23172b38%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23147b70%22/%3E%3Cpath%20d%3D%22M18%2014h19l9%209v27a4%204%200%200%201-4%204H18a4%204%200%200%201-4-4V18a4%204%200%200%201%204-4z%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M37%2014v9h9%22%20fill%3D%22%23cce7dc%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2227%22%20width%3D%2216%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23b7d5cc%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23b7d5cc%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2241%22%20width%3D%2210%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23b7d5cc%22/%3E%3Cpath%20d%3D%22M46.5%2028.5l5%205-15%2015-6.5%201.5%201.5-6.5%2015-15z%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%23172b38%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M44%2031l5%205%22%20stroke%3D%22%23172b38%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root{--ink:#172b38;--muted:#71818a;--teal:#147b70;--teal-dark:#0d6058;--line:#e6eae7;--cream:#f6f7f3;--white:#fff;--danger:#a13c3c;--warn-bg:#fff8e6;--warn-line:#f0d998;--warn-ink:#7a5600;--off-bg:#fff4e5;--off-line:#f3c98b;--off-ink:#8a4b00}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body,button,input,textarea,select{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Arial,sans-serif}
+    body{margin:0;background:var(--cream);color:var(--ink);font-size:14px}
+    button,input,textarea,select{font-size:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #8bd6c8;outline-offset:2px}
+    svg{width:18px;height:18px;flex:none}
+    .brand-mark svg{width:28px;height:28px}
+    i[data-lucide]:empty{display:none}
+    .shell{max-width:1200px;margin:auto;padding:0 32px 64px}
+    .topbar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);flex-wrap:wrap;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand-mark{width:42px;height:42px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+    .brand-name{font-weight:800;font-size:16px;letter-spacing:-.04em}
+    .brand-sub{font-size:11px;color:var(--muted);margin-top:3px}
+    .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .top-note{font-size:12px;color:var(--muted)}
+    .mode-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:800;border:1px solid #cce7dc;background:#eaf5f1;color:#286554}
+    .mode-pill.offline{border-color:var(--off-line);background:var(--off-bg);color:var(--off-ink)}
+    .mode-dot{width:8px;height:8px;border-radius:50%;background:#18a957;flex:none}
+    .mode-pill.offline .mode-dot{background:#d97706}
+    .mode-btn{padding:6px 11px;font-size:12px;border-radius:8px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--ink)}
+    .mode-btn:hover:not(:disabled){border-color:#b7d5cc;background:#f9fcfa}
+    .intro{padding:30px 0 18px}
+    .eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--teal);margin:0 0 12px}
+    h1{font-size:clamp(28px,3.4vw,42px);line-height:1.18;letter-spacing:-.055em;margin:0 0 10px}
+    .intro-copy{color:var(--muted);line-height:1.7;margin:0;max-width:790px}
+    .notice{display:flex;gap:11px;align-items:center;background:#eaf5f1;border:1px solid #cce7dc;color:#286554;padding:13px 17px;border-radius:12px;margin-bottom:14px;line-height:1.6;flex-wrap:wrap}
+    .notice.error{background:#fff2ec;border-color:#f0c7b8;color:#8e4031}
+    .notice.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+    .notice.sync-bar{background:var(--off-bg);border-color:var(--off-line);color:var(--off-ink)}
+    .notice-actions{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+    .notice a{color:inherit;font-weight:800;margin-right:10px}
+    .auth-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px 15px;background:#fff;border:1px solid var(--line);border-radius:12px}
+    .auth-bar input{max-width:220px;border:1px solid #dce5e1;border-radius:9px;padding:8px 11px;background:#fbfcfb}
+    .role-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .role-row label{font-weight:800}
+    .role-row select{max-width:280px}
+    .dirty-pill{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+    .toolbar-actions,.row-actions,.form-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .primary,.ghost,.danger{border-radius:10px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px}
+    .primary{background:var(--teal);border:1px solid var(--teal);color:#fff}
+    .primary:hover:not(:disabled){background:var(--teal-dark)}
+    .ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+    .ghost:hover:not(:disabled){border-color:#b7d5cc;background:#f9fcfa}
+    .ghost.active{border-color:var(--teal);background:#eaf5f1;color:var(--teal-dark)}
+    .danger{background:#fff;border:1px solid #eccac7;color:var(--danger)}
+    .danger:hover:not(:disabled){background:#fff5f4}
+    .view-label{font-size:12px;color:var(--muted);font-weight:700}
+    .document{width:min(100%,850px);margin:auto;background:#fff;box-shadow:0 18px 50px rgba(25,54,58,.09);border:1px solid var(--line);padding:54px 62px 65px;line-height:1.65;overflow-wrap:anywhere}
+    .sample-tag{display:inline-block;background:#eaf5f1;color:#286554;border:1px solid #cce7dc;border-radius:5px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.08em;margin-bottom:24px}
+    .sample-tag.dummy{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+    .doc-head{display:flex;align-items:center;justify-content:center;gap:20px;padding-bottom:21px;border-bottom:2px solid var(--ink);text-align:center}
+    .school-logo{width:76px;height:76px;object-fit:contain;flex:none}
+    .school-crest{width:76px;height:76px;flex:none}
+    .school-name{font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.035em;line-height:1.35}
+    .school-location{font-size:11px;margin-top:4px;color:#4e5e65}
+    .doc-title{text-align:center;margin:27px 0 6px;font-size:20px;letter-spacing:.035em;text-transform:uppercase}
+    .meeting-name{text-align:center;font-size:15px;font-weight:800;margin:0 0 28px;text-transform:uppercase}
+    .doc-meta{width:100%;border-collapse:collapse;margin-bottom:24px}
+    .doc-meta th,.doc-meta td{text-align:left;vertical-align:top;padding:5px 8px 5px 0}
+    .doc-meta th{width:165px;font-weight:800}
+    .doc-meta td:before{content:": ";font-weight:700;margin-right:8px}
+    .doc-section{margin-top:22px;break-inside:auto}
+    .doc-section h3{font-size:13px;margin:0 0 9px;padding-bottom:5px;border-bottom:1px solid #dce4e1;text-transform:uppercase;break-after:avoid}
+    .doc-section p{margin:0 0 7px;white-space:pre-wrap}
+    .name-list{margin:0;padding-left:27px}
+    .name-list li{padding:2px 0;break-inside:avoid}
+    .agenda-item{margin:0 0 14px;break-inside:auto}
+    .agenda-item strong{display:block;margin-bottom:4px;break-after:avoid}
+    .agenda-item p{margin:0 0 3px;break-inside:avoid}
+    .signatures{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;break-inside:avoid}
+    .signature{break-inside:avoid;min-width:0}
+    .signature-line{border-bottom:1px solid var(--ink);height:64px;margin:8px 0 7px;display:flex;align-items:flex-end}
+    .signature-line img{max-width:100%;max-height:60px;object-fit:contain;display:block}
+    .signature strong{display:block}
+    .form-panel{max-width:850px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 18px 50px rgba(25,54,58,.06)}
+    .form-panel h2{margin:0 0 7px;font-size:22px}
+    .form-help{color:var(--muted);line-height:1.6;margin:0 0 24px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label,.field-label{font-size:12px;font-weight:800}
+    .field input,.field textarea,.field select,.role-row select,.search-input,.filter-select{width:100%;border:1px solid #dce5e1;border-radius:9px;background:#fbfcfb;padding:11px 12px;color:var(--ink)}
+    .field textarea{resize:vertical;min-height:76px;line-height:1.6}
+    .checkbox-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f9fcfa;cursor:pointer}
+    .checkbox-row input[type="checkbox"]{width:18px;height:18px;accent-color:var(--teal);flex:none}
+    .member-entry{display:flex;gap:9px;align-items:center}
+    .member-entry select{flex:1;min-width:0}
+    .selected-list,.roster-list,.history-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+    .selected-list li,.roster-list li,.history-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f9fcfa}
+    .field-hint{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+    .agenda-card{border:1px solid var(--line);border-radius:12px;padding:17px;background:#f9fcfa;margin:10px 0}
+    .agenda-card .form-grid{gap:12px}
+    .agenda-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .approval-field{border:1px solid var(--line);border-radius:10px;padding:14px;background:#f9fcfa}
+    .approval-field canvas{display:block;width:100%;height:96px;border:1px solid #dce5e1;border-radius:8px;background:#fff;touch-action:none;cursor:crosshair}
+    .approval-field .ghost{align-self:flex-start}
+    .form-actions{justify-content:flex-end;margin-top:25px}
+    .section-heading{margin:24px 0 12px;font-size:17px}
+    .filter-bar{display:grid;grid-template-columns:1fr 220px;gap:12px;margin-bottom:12px}
+    .status-chip{display:inline-block;border-radius:99px;background:#eaf5f1;color:#286554;padding:3px 9px;font-size:11px;font-weight:800;margin-left:6px}
+    .status-chip.locked{background:#e7edf5;color:#1f3b5c}
+    .status-chip.pending{background:var(--warn-bg);color:var(--warn-ink)}
+    .status-chip.dummy{background:#fff0eb;color:#8e4031}
+    .status-chip.offline{background:var(--off-bg);color:var(--off-ink);border:1px solid var(--off-line)}
+    .history-meta{color:var(--muted);font-size:12px;margin-top:5px}
+    .history-links{margin-top:6px;font-size:12px;display:flex;gap:12px;flex-wrap:wrap}
+    .history-links a{color:var(--teal);font-weight:700;text-decoration:none}
+    .history-links a:hover{text-decoration:underline}
+    .history-list li{align-items:flex-start}
+    .confirm-box{max-width:850px;margin:18px auto 0;border:1px solid #eccac7;background:#fff7f4;padding:16px 18px;border-radius:12px}
+    .audit-list{padding-left:22px;line-height:1.9;margin:0}
+    .empty{color:var(--muted);padding:12px 0;justify-content:center!important}
+    .logo-preview-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+    .logo-preview-row img,.logo-preview-row svg{width:54px;height:54px;object-fit:contain;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff}
+    footer{padding-top:30px;color:#92a09d;font-size:11px;text-align:center}
+    [hidden]{display:none!important}
+    @media(max-width:700px){
+      .shell{padding:0 17px 40px}
+      .topbar{min-height:74px}
+      .top-note{display:none}
+      .document{padding:30px 23px}
+      .doc-head{gap:12px}
+      .school-logo,.school-crest{width:57px;height:57px}
+      .school-name{font-size:13px}
+      .doc-meta th{width:125px}
+      .signatures{gap:17px}
+      .form-panel{padding:22px}
+      .form-grid,.filter-bar{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      .history-list li{flex-direction:column}
+      .member-entry{flex-wrap:wrap}
+      .member-entry select{flex-basis:100%}
+    }
+    @media print{
+      @page{size:A4 portrait;margin:16mm}
+      body{background:#fff;color:#111;font-size:10pt}
+      .shell{max-width:none;padding:0}
+      .shell>header,.shell>footer,main>*:not(#document),nav,button,form,input,textarea,select{display:none!important}
+      .document{display:block!important;width:100%;max-width:none;margin:0;padding:0;border:0;box-shadow:none;line-height:1.48}
+      .doc-head{border-color:#111}
+      .doc-section,.agenda-item{break-inside:auto}
+      .doc-section h3,.agenda-item strong{break-after:avoid}
+      .name-list li,.agenda-item p,.signatures,.signature{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M16 10h21l11 11v31a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#ffffff"/><path d="M37 10v11h11" fill="#cce7dc"/><rect x="19" y="25" width="18" height="3.2" rx="1.6" fill="#9bc9be"/><rect x="19" y="33" width="13" height="3.2" rx="1.6" fill="#9bc9be"/><rect x="19" y="41" width="11" height="3.2" rx="1.6" fill="#9bc9be"/><path d="M48 27l6 6-17 17-7.5 1.8 1.8-7.5L48 27z" fill="#f59e0b" stroke="#172b38" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="brand-name">E<span style="color:var(--teal)">-Minit</span></div>
+          <div id="brand-sub" class="brand-sub">Ruang kerja mesyuarat anda</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <span id="top-note" class="top-note">Dokumen rasmi · Sekolah Kebangsaan Koromoko</span>
+        <span id="mode-pill" class="mode-pill"><span class="mode-dot"></span><span id="mode-pill-text">Menyambung…</span></span>
+        <button id="mode-toggle-btn" class="mode-btn" type="button">Mod Offline</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">PENGURUSAN MINIT · SEKOLAH</p>
+        <h1>Portal minit mesyuarat</h1>
+        <p class="intro-copy">Sediakan draf secara online atau offline, semak tindakan, cari rekod terdahulu, segerakkan ke Google Sheets apabila ada capaian internet, dan jana dokumen rasmi untuk dicetak.</p>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite">
+        <i data-lucide="info"></i>
+        <span id="notice-text">Memuatkan rekod portal…</span>
+      </div>
+
+      <div id="sync-banner" class="notice sync-bar" hidden>
+        <i data-lucide="cloud-upload"></i>
+        <span id="sync-banner-text">Ada perubahan offline yang belum disegerakkan ke Google Sheets.</span>
+        <div class="notice-actions">
+          <button id="sync-now-btn" class="primary" type="button">Segerakkan ke Google Sheets</button>
+        </div>
+      </div>
+
+      <div id="draft-recovery-banner" class="notice warn" hidden>
+        <i data-lucide="history"></i>
+        <span>Draf tempatan yang belum disimpan ditemui dalam pelayar ini.</span>
+        <div class="notice-actions">
+          <button id="restore-draft-btn" class="ghost" type="button">Pulihkan draf</button>
+          <button id="discard-draft-btn" class="danger" type="button">Buang</button>
+        </div>
+      </div>
+
+      <div id="api-key-bar" class="auth-bar" hidden>
+        <label for="api-key-input"><strong>API Key diperlukan:</strong></label>
+        <input id="api-key-input" type="password" placeholder="Masukkan API Key" autocomplete="off">
+        <button id="api-key-save" class="primary" type="button">Sambung semula</button>
+      </div>
+
+      <div class="role-row">
+        <label for="role">Paparan peranan</label>
+        <select id="role">
+          <option value="secretary">Setiausaha</option>
+          <option value="chair">Guru Besar / Pengerusi</option>
+          <option value="admin">Admin</option>
+        </select>
+        <span id="pin-status" class="field-hint">Semak tetapan PIN dalam <code>Code.gs</code> jika mahu kawalan akses pelayan.</span>
+        <span id="dirty-pill" class="dirty-pill" hidden>Perubahan belum disimpan</span>
+      </div>
+
+      <div id="pin-bar" class="auth-bar" hidden>
+        <label for="pin-input"><strong id="pin-label">PIN peranan:</strong></label>
+        <input id="pin-input" type="password" placeholder="Masukkan PIN" autocomplete="off">
+        <button id="pin-verify-btn" class="primary" type="button">Sahkan PIN</button>
+        <button id="pin-cancel-btn" class="ghost" type="button">Kembali ke Setiausaha</button>
+      </div>
+
+      <nav class="toolbar" aria-label="Navigasi portal">
+        <span id="view-label" class="view-label">Borang minit</span>
+        <div class="toolbar-actions">
+          <button id="new-button" class="ghost" type="button"><i data-lucide="plus"></i> Baharu</button>
+          <button id="form-button" class="ghost active" type="button"><i data-lucide="pencil"></i> Borang</button>
+          <button id="preview-button" class="ghost" type="button"><i data-lucide="eye"></i> Pratonton</button>
+          <button id="history-button" class="ghost" type="button"><i data-lucide="search"></i> Sejarah</button>
+          <button id="admin-button" class="ghost" type="button" hidden><i data-lucide="users"></i> Admin</button>
+          <button id="generate-doc-button" class="ghost" type="button"><i data-lucide="file-text"></i> Jana Google Docs</button>
+          <button id="generate-pdf-button" class="ghost" type="button"><i data-lucide="file-down"></i> Jana PDF</button>
+          <button id="print-button" class="primary" type="button"><i data-lucide="printer"></i> Cetak / Simpan PDF</button>
+        </div>
+      </nav>
+
+      <div id="generated-links" class="notice" hidden aria-live="polite">
+        <i data-lucide="link"></i>
+        <span>
+          Pautan dokumen terjana:
+          <a id="generated-doc-link" target="_blank" rel="noopener noreferrer" hidden>Buka Google Docs</a>
+          <a id="generated-pdf-link" target="_blank" rel="noopener noreferrer" hidden>Buka PDF</a>
+        </span>
+      </div>
+
+      <!-- PRATONTON DOKUMEN -->
+      <article id="document" class="document" aria-label="Pratonton dokumen minit mesyuarat" hidden>
+        <span id="sample-tag" class="sample-tag">PRATONTON BELUM DISIMPAN</span>
+        <div class="doc-head">
+          <span id="doc-logo-slot"></span>
+          <div>
+            <div id="doc-school-name" class="school-name">Sekolah Kebangsaan Koromoko</div>
+            <div id="doc-school-location" class="school-location">Kota Marudu, Sabah</div>
+          </div>
+        </div>
+
+        <h2 class="doc-title">MINIT MESYUARAT</h2>
+        <p id="doc-meeting-name" class="meeting-name">—</p>
+
+        <table class="doc-meta" aria-label="Butiran mesyuarat">
+          <tbody>
+            <tr><th scope="row">Nombor mesyuarat</th><td id="doc-number">—</td></tr>
+            <tr><th scope="row">Tarikh</th><td id="doc-date">—</td></tr>
+            <tr><th scope="row">Masa</th><td id="doc-time">—</td></tr>
+            <tr><th scope="row">Tempat</th><td id="doc-location">—</td></tr>
+            <tr><th scope="row">Status</th><td id="doc-status">Belum disimpan</td></tr>
+          </tbody>
+        </table>
+
+        <section class="doc-section"><h3>1.0 Kehadiran</h3><ol id="doc-attendees" class="name-list"></ol></section>
+        <section class="doc-section"><h3>2.0 Tidak Hadir dengan Sebab</h3><ol id="doc-absentees" class="name-list"></ol></section>
+        <section class="doc-section"><h3>3.0 Pengesahan Minit Mesyuarat Lalu</h3><p id="doc-confirmation">—</p></section>
+        <section class="doc-section"><h3>4.0 Perkara Berbangkit</h3><p id="doc-matters">—</p></section>
+        <section class="doc-section"><h3>5.0 Agenda / Minit Perbincangan</h3><div id="doc-agenda"></div></section>
+        <section class="doc-section"><h3>6.0 Hal-hal Lain</h3><p id="doc-other">—</p></section>
+        <section class="doc-section"><h3>7.0 Tarikh Mesyuarat Akan Datang</h3><p id="doc-next">—</p></section>
+        <section class="doc-section"><h3>Rekod Perubahan</h3><ol id="doc-audit" class="audit-list"></ol></section>
+
+        <section class="doc-section">
+          <h3>Pengesahan Minit</h3>
+          <div class="signatures">
+            <div class="signature">
+              <strong>Dicadangkan oleh;</strong>
+              <div class="signature-line"><img id="doc-proposer-sig-img" alt="Tanda tangan pencadang" hidden></div>
+              <span id="doc-proposer">—</span>
+            </div>
+            <div class="signature">
+              <strong>Disokong Oleh;</strong>
+              <div class="signature-line"><img id="doc-supporter-sig-img" alt="Tanda tangan penyokong" hidden></div>
+              <span id="doc-supporter">—</span>
+            </div>
+          </div>
+          <div class="signatures">
+            <div class="signature">
+              <strong>Disediakan Oleh;</strong>
+              <div class="signature-line"></div>
+              <span id="doc-secretary">—</span><br>
+              <span id="doc-secretary-position">—</span><br>
+              <span id="doc-sign-school-1">Sekolah Kebangsaan Koromoko</span>
+            </div>
+            <div class="signature">
+              <strong>Disahkan Oleh;</strong>
+              <div class="signature-line"></div>
+              <span id="doc-chair">—</span><br>
+              <span>Guru Besar</span><br>
+              <span id="doc-sign-school-2">Sekolah Kebangsaan Koromoko</span>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- BORANG MINIT -->
+      <section id="form-panel" class="form-panel" aria-labelledby="form-title">
+        <h2 id="form-title">Sediakan minit mesyuarat</h2>
+        <p class="form-help">Simpan sebagai draf untuk sambung kemudian (berfungsi secara online &amp; offline). Ruangan bertanda * diperlukan sebelum dihantar untuk pengesahan.</p>
+
+        <form id="minute-form" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="title">Nama / jenis mesyuarat *</label>
+              <input id="title" placeholder="Contoh: Mesyuarat Jawatankuasa Kurikulum">
+            </div>
+            <div class="field">
+              <label for="meeting_number">Nombor mesyuarat *</label>
+              <input id="meeting_number" placeholder="Contoh: 1/2026">
+            </div>
+            <div class="field">
+              <label for="meeting_date">Tarikh *</label>
+              <input id="meeting_date" type="date">
+            </div>
+            <div class="field">
+              <label for="meeting_time">Masa *</label>
+              <input id="meeting_time" type="time">
+            </div>
+            <div class="field">
+              <label for="location">Tempat *</label>
+              <input id="location" placeholder="Bilik Mesyuarat Sekolah">
+            </div>
+            <div class="field">
+              <label for="chair">Nama Guru Besar (Disahkan Oleh)</label>
+              <input id="chair">
+            </div>
+            <div class="field">
+              <label for="secretary">Nama Setiausaha (Disediakan Oleh)</label>
+              <input id="secretary">
+            </div>
+            <div class="field">
+              <label for="secretary-position">Jawatan Setiausaha</label>
+              <input id="secretary-position" placeholder="Setiausaha Kurikulum">
+            </div>
+            <div class="field full">
+              <label for="attendees">Kehadiran *</label>
+              <div class="member-entry">
+                <select id="attendees"></select>
+                <button id="add-attendee" class="ghost" type="button">Tambah kehadiran</button>
+              </div>
+              <ul id="selected-attendees" class="selected-list"></ul>
+            </div>
+            <div class="field full">
+              <label for="absentees">Tidak hadir dengan sebab</label>
+              <div class="member-entry">
+                <select id="absentees"></select>
+                <button id="add-absentee" class="ghost" type="button">Tambah ketidakhadiran</button>
+              </div>
+              <label for="absence-reason">Sebab bagi nama dipilih</label>
+              <input id="absence-reason" placeholder="Urusan rasmi">
+              <ul id="selected-absentees" class="selected-list"></ul>
+            </div>
+            <div class="field full">
+              <label for="confirmation">Pengesahan minit lalu</label>
+              <textarea id="confirmation"></textarea>
+            </div>
+            <div class="field full">
+              <label for="matters">Perkara berbangkit</label>
+              <textarea id="matters"></textarea>
+            </div>
+            <div class="field full">
+              <span class="field-label">Agenda / minit perbincangan *</span>
+              <div id="agenda-items"></div>
+              <button id="add-agenda" class="ghost" type="button"><i data-lucide="plus"></i> Tambah perkara agenda</button>
+            </div>
+            <div class="field full">
+              <label for="other">Hal-hal lain</label>
+              <textarea id="other"></textarea>
+            </div>
+            <div class="field">
+              <label for="next_date">Tarikh mesyuarat akan datang</label>
+              <input id="next_date" type="date">
+            </div>
+            <div class="field">
+              <span class="field-label">Penanda rekod</span>
+              <label class="checkbox-row" for="is_dummy">
+                <input id="is_dummy" type="checkbox">
+                <span>Tandakan sebagai rekod ujian / dummy</span>
+              </label>
+              <span class="field-hint">Hanya rekod yang ditanda di sini akan tersenarai untuk pemadaman pukal dummy.</span>
+            </div>
+            <div class="field approval-field">
+              <strong>Dicadangkan oleh;</strong>
+              <span id="proposer-sig-label" class="field-label">Tanda tangan digital (disimpan dalam Google Sheets)</span>
+              <canvas id="proposer-signature" width="440" height="100" role="img" aria-labelledby="proposer-sig-label"></canvas>
+              <span id="proposer-sig-hint" class="field-hint">Biarkan kosong jika mahu tanda tangan basah selepas dicetak.</span>
+              <button class="ghost" type="button" data-clear-signature="proposer">Padam tanda tangan</button>
+              <label for="proposer">Nama pencadang *</label>
+              <select id="proposer"></select>
+            </div>
+            <div class="field approval-field">
+              <strong>Disokong Oleh;</strong>
+              <span id="supporter-sig-label" class="field-label">Tanda tangan digital (disimpan dalam Google Sheets)</span>
+              <canvas id="supporter-signature" width="440" height="100" role="img" aria-labelledby="supporter-sig-label"></canvas>
+              <span id="supporter-sig-hint" class="field-hint">Biarkan kosong jika mahu tanda tangan basah selepas dicetak.</span>
+              <button class="ghost" type="button" data-clear-signature="supporter">Padam tanda tangan</button>
+              <label for="supporter">Nama penyokong *</label>
+              <select id="supporter"></select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="save-draft" class="ghost" type="button">Simpan draf</button>
+            <button id="submit-review" class="primary" type="submit">Hantar untuk pengesahan</button>
+          </div>
+        </form>
+
+        <div id="review-actions" class="form-actions" hidden>
+          <button id="approve-button" class="primary" type="button">Sahkan &amp; kunci minit</button>
+          <button id="unlock-button" class="ghost" type="button" hidden>Buka kunci untuk pindaan</button>
+        </div>
+      </section>
+
+      <!-- SEJARAH -->
+      <section id="history-panel" class="form-panel" aria-labelledby="history-title" hidden>
+        <h2 id="history-title">Sejarah minit mesyuarat</h2>
+        <p class="form-help">Cari mengikut tarikh, nombor mesyuarat atau kata kunci. Rekod yang pernah dibuka atau disimpan secara offline boleh diakses walaupun tanpa internet.</p>
+        <div class="filter-bar">
+          <div class="field">
+            <label for="history-search">Carian rekod</label>
+            <input id="history-search" class="search-input" type="search" placeholder="Cari nombor, tarikh atau kata kunci">
+          </div>
+          <div class="field">
+            <label for="history-status-filter">Tapis status</label>
+            <select id="history-status-filter" class="filter-select">
+              <option value="all">Semua status</option>
+              <option value="Draf">Draf</option>
+              <option value="Menunggu Pengesahan">Menunggu Pengesahan</option>
+              <option value="Dikunci">Dikunci</option>
+              <option value="offline">Belum Sync (Offline)</option>
+              <option value="dummy">Ujian / Dummy sahaja</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+          <p id="record-count" class="field-hint"></p>
+          <button id="delete-dummy-button" class="danger" type="button" hidden>Padam semua rekod bertanda dummy</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+
+      <!-- ADMIN -->
+      <section id="admin-roster" class="form-panel" aria-labelledby="admin-roster-title" hidden>
+        <h2 id="admin-roster-title">Admin · Pengurusan Ahli &amp; Tetapan</h2>
+        <p class="form-help">Urus senarai ahli dan tetapan identiti sekolah dalam tab <code>Tetapan_Ahli</code> (berasingan daripada minit mesyuarat). Perubahan offline akan disegerakkan apabila online.</p>
+        <form id="roster-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="new-member">Nama ahli baharu</label>
+              <input id="new-member" required placeholder="Contoh: Cikgu Ahmad bin Ali">
+            </div>
+            <div class="field">
+              <label for="new-position">Jawatan</label>
+              <input id="new-position" placeholder="Contoh: Ketua Panitia">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="ghost" type="submit"><i data-lucide="plus"></i> Tambah ahli</button>
+          </div>
+        </form>
+        <ul id="roster-list" class="roster-list"></ul>
+
+        <h3 class="section-heading">Tetapan portal &amp; sekolah</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="portal-label">Label kecil portal</label>
+            <input id="portal-label" placeholder="Ruang kerja mesyuarat anda">
+          </div>
+          <div class="field">
+            <label for="school-name-input">Nama sekolah</label>
+            <input id="school-name-input" placeholder="Sekolah Kebangsaan Koromoko">
+          </div>
+          <div class="field full">
+            <label for="school-location-input">Lokasi sekolah</label>
+            <input id="school-location-input" placeholder="Kota Marudu, Sabah">
+          </div>
+          <div class="field full">
+            <label for="school-logo-url">URL logo sekolah (pilihan, HTTPS / pautan kongsi Google Drive)</label>
+            <input id="school-logo-url" placeholder="https://contoh.my/logo-sekolah.png">
+            <span class="field-hint">Atau muat naik fail imej logo di bawah (saiz akan dimampatkan secara automatik). Jika kosong, lambang sekolah terbina dalam akan dipaparkan.</span>
+            <div class="logo-preview-row">
+              <span id="admin-logo-preview"></span>
+              <input id="school-logo-file" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:260px">
+              <button id="clear-logo-btn" class="ghost" type="button">Guna lambang lalai</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="save-settings" class="primary" type="button">Simpan tetapan</button>
+        </div>
+      </section>
+
+      <div id="confirm-box" class="confirm-box" role="group" aria-label="Pengesahan pemadaman" hidden>
+        <strong id="confirm-text"></strong>
+        <ul id="confirm-records" class="history-list" style="margin-top:10px" aria-label="Rekod yang akan dipadam"></ul>
+        <div class="row-actions" style="margin-top:12px">
+          <button id="confirm-yes" class="danger" type="button">Ya, padam</button>
+          <button id="confirm-no" class="ghost" type="button">Batal</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>E-Minit · Dokumen rasmi sekolah · Mod Online &amp; Offline</footer>
+  </div>
+
+  <script>
+    // Ubah API_URL hanya jika URL deployment Web App Google Apps Script bertukar.
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxhxvr1LONB9ZZf3tYif6QdezApcQ1Wp9wkA0AHpJJDVQneQ02p_XfJgMTOw0bB7toh/exec';
+    const MAX_SIG_CHARS = 48000;
+    const DRAFT_STORAGE_KEY = 'minit_portal_sk_koromoko_draft_v2';
+    const CACHE_STORAGE_KEY = 'minit_portal_sk_koromoko_cache_v3';
+    const QUEUE_STORAGE_KEY = 'minit_portal_sk_koromoko_queue_v3';
+    const FORCE_OFFLINE_KEY = 'minit_portal_force_offline_v3';
+    const API_KEY_STORAGE = 'minit_portal_api_key_v2';
+
+    const DEFAULT_SETTINGS = {
+      label: 'Ruang kerja mesyuarat anda',
+      schoolName: 'Sekolah Kebangsaan Koromoko',
+      schoolLocation: 'Kota Marudu, Sabah',
+      logoUrl: ''
+    };
+
+    const SCHOOL_CREST_SVG = `<svg class="school-crest" viewBox="0 0 80 80" role="img" aria-label="Lambang Sekolah" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 6 L68 16 V39 C68 56 56 68 40 74 C24 68 12 56 12 39 V16 Z" fill="#147b70" stroke="#172b38" stroke-width="3"/>
+      <path d="M40 12 L62 20 V38 C62 52 52 62 40 67 C28 62 18 52 18 38 V20 Z" fill="#ffffff"/>
+      <path d="M27 32 Q40 27 40 33 Q40 27 53 32 V49 Q40 44 40 50 Q40 44 27 49 Z" fill="#eaf5f1" stroke="#147b70" stroke-width="2.2"/>
+      <line x1="40" y1="33" x2="40" y2="50" stroke="#147b70" stroke-width="2"/>
+      <circle cx="40" cy="22" r="3.5" fill="#172b38"/>
+    </svg>`;
+
+    const $ = id => document.getElementById(id);
+
+    const state = {
+      records: [],
+      fullRecordsCache: {},
+      ready: false,
+      onlineConnected: false,
+      forceOffline: localStorage.getItem(FORCE_OFFLINE_KEY) === '1',
+      lastSyncAt: '',
+      syncQueue: { minutes: [], rosterSettings: null },
+      currentId: null,
+      activeStatus: 'Draf',
+      roster: [],
+      settings: { ...DEFAULT_SETTINGS },
+      auth: { apiKeyRequired: false, chairPinRequired: false, adminPinRequired: false },
+      apiKey: sessionStorage.getItem(API_KEY_STORAGE) || '',
+      rolePin: '',
+      present: new Set(),
+      absent: new Map(),
+      agendaItems: [],
+      audit: [],
+      signatures: { proposer: '', supporter: '' },
+      links: { docUrl: '', pdfUrl: '' },
+      view: 'form',
+      isDirty: false,
+      pendingDelete: null,
+      pendingLogoUpload: null
+    };
+
+    const FORM_FIELDS = [
+      'title', 'meeting_number', 'meeting_date', 'meeting_time', 'location',
+      'chair', 'secretary', 'secretary-position', 'confirmation', 'matters', 'other', 'next_date'
+    ];
+
+    function blankData() {
+      return {
+        title: '', meeting_number: '', meeting_date: '', meeting_time: '', location: '',
+        chair: '', secretary: '', secretary_position: '', confirmation: '', matters: '',
+        other: '', next_date: '', is_dummy: false, present: [], absent: [], items: [],
+        audit: [], proposer: '', supporter: '', proposer_signature: '', supporter_signature: '',
+        status: 'Draf', doc_url: '', pdf_url: ''
+      };
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function message(text, type = 'info') {
+      $('notice-text').textContent = text;
+      $('notice').classList.toggle('error', type === 'error' || type === true);
+      $('notice').classList.toggle('warn', type === 'warn');
+    }
+
+    function refreshIcons() {
+      if (window.lucide) {
+        try { lucide.createIcons(); } catch {}
+      }
+    }
+
+    function isOfflineMode() {
+      return state.forceOffline || !navigator.onLine || !state.onlineConnected;
+    }
+
+    function isTempOfflineId(id) {
+      return String(id || '').startsWith('OFFLINE-');
+    }
+
+    function generateOfflineId() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+      const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+      return 'OFFLINE-' + stamp + '-' + rand;
+    }
+
+    function formatAuditNow() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function toLocalSummary(id, data, status, pendingSync = false) {
+      const nowIso = new Date().toISOString();
+      return {
+        ID_Mesyuarat: id,
+        meeting_number: data.meeting_number || '',
+        title: data.title || '',
+        meeting_date: safeDateIso(data.meeting_date),
+        meeting_time: safeTimeVal(data.meeting_time),
+        location: data.location || '',
+        status: status || 'Draf',
+        is_dummy: Boolean(data.is_dummy),
+        has_doc: Boolean(data.doc_url),
+        doc_url: data.doc_url || '',
+        has_pdf: Boolean(data.pdf_url),
+        pdf_url: data.pdf_url || '',
+        has_proposer_signature: Boolean(data.proposer_signature),
+        has_supporter_signature: Boolean(data.supporter_signature),
+        pending_sync: Boolean(pendingSync),
+        search_text: [
+          data.title, data.meeting_number, data.meeting_date, data.location,
+          data.chair, data.secretary, status
+        ].join(' '),
+        created_at: data.created_at || nowIso,
+        updated_at: nowIso
+      };
+    }
+
+    function loadLocalCache() {
+      try {
+        const rawCache = localStorage.getItem(CACHE_STORAGE_KEY);
+        if (rawCache) {
+          const parsed = JSON.parse(rawCache);
+          if (Array.isArray(parsed.records)) state.records = parsed.records;
+          if (parsed.fullRecordsCache && typeof parsed.fullRecordsCache === 'object') {
+            state.fullRecordsCache = parsed.fullRecordsCache;
+          }
+          if (Array.isArray(parsed.roster)) state.roster = parsed.roster;
+          if (parsed.settings && typeof parsed.settings === 'object') {
+            state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          }
+          state.lastSyncAt = parsed.lastSyncAt || '';
+        }
+      } catch (err) {}
+
+      try {
+        const rawQueue = localStorage.getItem(QUEUE_STORAGE_KEY);
+        if (rawQueue) {
+          const q = JSON.parse(rawQueue);
+          state.syncQueue = {
+            minutes: Array.isArray(q.minutes) ? q.minutes : [],
+            rosterSettings: q.rosterSettings || null
+          };
+        }
+      } catch (err) {
+        state.syncQueue = { minutes: [], rosterSettings: null };
+      }
+
+      mergePendingIntoRecords();
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify({
+          records: state.records,
+          fullRecordsCache: state.fullRecordsCache,
+          roster: state.roster,
+          settings: state.settings,
+          lastSyncAt: state.lastSyncAt
+        }));
+      } catch (err) {
+        const queuedIds = new Set(state.syncQueue.minutes.map(m => m.id));
+        const trimmed = {};
+        Object.keys(state.fullRecordsCache).forEach(k => {
+          if (queuedIds.has(k) || k === state.currentId) trimmed[k] = state.fullRecordsCache[k];
+        });
+        state.fullRecordsCache = trimmed;
+        try {
+          localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify({
+            records: state.records,
+            fullRecordsCache: state.fullRecordsCache,
+            roster: state.roster,
+            settings: state.settings,
+            lastSyncAt: state.lastSyncAt
+          }));
+        } catch {}
+      }
+    }
+
+    function saveSyncQueue() {
+      try {
+        localStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(state.syncQueue));
+      } catch (err) {}
+      updateSyncBanner();
+    }
+
+    function mergePendingIntoRecords() {
+      const pendingMap = new Map();
+      state.syncQueue.minutes.forEach(item => {
+        pendingMap.set(item.id, item);
+        state.fullRecordsCache[item.id] = {
+          ...item.data,
+          ID_Mesyuarat: item.id,
+          status: item.status
+        };
+      });
+
+      const merged = [];
+      const seen = new Set();
+      state.records.forEach(rec => {
+        const id = rec.ID_Mesyuarat;
+        seen.add(id);
+        if (pendingMap.has(id)) {
+          const p = pendingMap.get(id);
+          merged.push(toLocalSummary(id, p.data, p.status, true));
+        } else {
+          merged.push({ ...rec, pending_sync: false });
+        }
+      });
+
+      state.syncQueue.minutes.forEach(p => {
+        if (!seen.has(p.id)) {
+          merged.unshift(toLocalSummary(p.id, p.data, p.status, true));
+        }
+      });
+
+      merged.sort((a, b) => String(b.updated_at || b.created_at || '').localeCompare(String(a.updated_at || a.created_at || '')));
+      state.records = merged;
+
+      if (state.syncQueue.rosterSettings) {
+        state.roster = state.syncQueue.rosterSettings.members || state.roster;
+        state.settings = { ...DEFAULT_SETTINGS, ...(state.syncQueue.rosterSettings.settings || state.settings) };
+      }
+    }
+
+    function updateModeUI() {
+      const offline = isOfflineMode();
+      const pill = $('mode-pill');
+      pill.classList.toggle('offline', offline);
+      $('mode-pill-text').textContent = state.forceOffline
+        ? 'Mod Offline (Manual)'
+        : (offline ? 'Mod Offline (Peranti)' : 'Online · Google Sheets');
+      $('mode-toggle-btn').textContent = offline ? 'Sambung Online' : 'Mod Offline';
+      updateSyncBanner();
+      updatePermissions();
+    }
+
+    function updateSyncBanner() {
+      const pendingMin = state.syncQueue.minutes.length;
+      const pendingSet = state.syncQueue.rosterSettings ? 1 : 0;
+      const total = pendingMin + pendingSet;
+      const banner = $('sync-banner');
+      if (total === 0) {
+        banner.hidden = true;
+        return;
+      }
+      const parts = [];
+      if (pendingMin) parts.push(pendingMin + ' minit mesyuarat');
+      if (pendingSet) parts.push('tetapan/senarai ahli');
+      $('sync-banner-text').textContent =
+        'Belum disegerakkan ke Google Sheets: ' + parts.join(' dan ') + '.' +
+        (isOfflineMode() ? ' (Akan disegerakkan apabila Online)' : '');
+      $('sync-now-btn').disabled = state.forceOffline || !navigator.onLine;
+      banner.hidden = false;
+    }
+
+    function safeDateIso(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{4}-\d{2}-\d{2})T/);
+      return m ? m[1] : '';
+    }
+
+    function safeTimeVal(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      const m = s.match(/(\d{1,2}):(\d{2})/);
+      return m ? m[1].padStart(2, '0') + ':' + m[2] : '';
+    }
+
+    function dateLabel(val) {
+      const iso = safeDateIso(val);
+      if (!iso) return val ? String(val) : '—';
+      const d = new Date(iso + 'T12:00:00');
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function sanitizeLogoUrl(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      if (/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(s)) return s;
+      if (/^https:\/\//i.test(s)) {
+        const driveMatch = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+          return 'https://lh3.googleusercontent.com/d/' + driveMatch[1];
+        }
+        return s;
+      }
+      return '';
+    }
+
+    function renderLogoInto(container, sizeClass) {
+      container.replaceChildren();
+      const logo = sanitizeLogoUrl(state.settings.logoUrl);
+      if (logo) {
+        const img = document.createElement('img');
+        img.src = logo;
+        img.alt = 'Logo ' + (state.settings.schoolName || 'Sekolah');
+        if (sizeClass) img.className = sizeClass;
+        img.onerror = () => { container.innerHTML = SCHOOL_CREST_SVG; };
+        container.append(img);
+      } else {
+        container.innerHTML = SCHOOL_CREST_SVG;
+      }
+    }
+
+    function applySchoolSettings() {
+      const s = state.settings;
+      $('brand-sub').textContent = s.label || DEFAULT_SETTINGS.label;
+      $('top-note').textContent = 'Dokumen rasmi · ' + (s.schoolName || DEFAULT_SETTINGS.schoolName);
+      $('doc-school-name').textContent = s.schoolName || DEFAULT_SETTINGS.schoolName;
+      $('doc-school-location').textContent = s.schoolLocation || DEFAULT_SETTINGS.schoolLocation;
+      $('doc-sign-school-1').textContent = s.schoolName || DEFAULT_SETTINGS.schoolName;
+      $('doc-sign-school-2').textContent = s.schoolName || DEFAULT_SETTINGS.schoolName;
+      renderLogoInto($('doc-logo-slot'), 'school-logo');
+      renderLogoInto($('admin-logo-preview'), '');
+      $('portal-label').value = s.label || '';
+      $('school-name-input').value = s.schoolName || '';
+      $('school-location-input').value = s.schoolLocation || '';
+      $('school-logo-url').value = /^https:\/\//i.test(s.logoUrl || '') ? s.logoUrl : '';
+    }
+
+    function setDirty(dirty) {
+      state.isDirty = Boolean(dirty);
+      $('dirty-pill').hidden = !state.isDirty;
+      if (state.isDirty) saveLocalDraft();
+    }
+
+    function saveLocalDraft() {
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+          savedAt: new Date().toISOString(),
+          currentId: state.currentId,
+          data: collectFormData()
+        }));
+      } catch (err) {}
+    }
+
+    function clearLocalDraft() {
+      try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (err) {}
+      $('draft-recovery-banner').hidden = true;
+    }
+
+    function checkLocalDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.data && (parsed.data.title || parsed.data.meeting_number || (parsed.data.items || []).length)) {
+          $('draft-recovery-banner').hidden = false;
+        }
+      } catch (err) {
+        clearLocalDraft();
+      }
+    }
+
+    function updateGeneratedLinks(docUrl, pdfUrl) {
+      state.links.docUrl = docUrl || '';
+      state.links.pdfUrl = pdfUrl || '';
+      const docLink = $('generated-doc-link');
+      const pdfLink = $('generated-pdf-link');
+
+      let showDoc = false;
+      let showPdf = false;
+      try {
+        if (state.links.docUrl && new URL(state.links.docUrl).protocol === 'https:') {
+          docLink.href = state.links.docUrl;
+          showDoc = true;
+        }
+      } catch {}
+      try {
+        if (state.links.pdfUrl && new URL(state.links.pdfUrl).protocol === 'https:') {
+          pdfLink.href = state.links.pdfUrl;
+          showPdf = true;
+        }
+      } catch {}
+
+      docLink.hidden = !showDoc;
+      pdfLink.hidden = !showPdf;
+      $('generated-links').hidden = !showDoc && !showPdf;
+    }
+
+    function clearConfirmBox() {
+      $('confirm-box').hidden = true;
+      $('confirm-records').replaceChildren();
+      state.pendingDelete = null;
+    }
+
+    async function apiRequest(action, extra = {}) {
+      if (state.forceOffline) {
+        const err = new Error('Mod Offline manual sedang aktif.');
+        err.isNetwork = true;
+        throw err;
+      }
+
+      let endpoint;
+      try {
+        endpoint = new URL(API_URL.trim());
+        if (endpoint.protocol !== 'https:' || endpoint.hostname !== 'script.google.com' || !endpoint.pathname.endsWith('/exec')) {
+          throw new Error('URL tidak sah');
+        }
+      } catch {
+        throw new Error('API_URL mesti URL Web App Apps Script HTTPS yang berakhir dengan /exec.');
+      }
+
+      const body = { action, ...extra };
+      if (state.apiKey) body.apiKey = state.apiKey;
+
+      let response;
+      try {
+        response = await fetch(endpoint.href, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(body)
+        });
+      } catch (e) {
+        state.onlineConnected = false;
+        updateModeUI();
+        const err = new Error('Tiada sambungan ke Google Apps Script.');
+        err.isNetwork = true;
+        throw err;
+      }
+
+      if (!response.ok) throw new Error('Pelayan memulangkan HTTP ' + response.status);
+
+      const text = await response.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch {
+        throw new Error('Respons Apps Script bukan JSON sah: ' + text.slice(0, 140));
+      }
+
+      if (result.success === false) {
+        if (result.code === 'API_KEY_INVALID') {
+          $('api-key-bar').hidden = false;
+        } else if (result.code === 'PIN_REQUIRED_ADMIN' || result.code === 'PIN_REQUIRED_CHAIR') {
+          showPinPrompt(result.code === 'PIN_REQUIRED_ADMIN' ? 'admin' : 'chair');
+        }
+        const err = new Error(result.message || 'Permintaan API ditolak.');
+        err.code = result.code;
+        throw err;
+      }
+
+      state.onlineConnected = true;
+      updateModeUI();
+      return result;
+    }
+
+    async function bootstrapPortal() {
+      const res = await apiRequest('bootstrap');
+      state.records = Array.isArray(res.records) ? res.records : [];
+      state.roster = Array.isArray(res.roster) ? res.roster : [];
+      state.settings = { ...DEFAULT_SETTINGS, ...(res.settings || {}) };
+      state.auth = res.auth || state.auth;
+      state.ready = true;
+      state.onlineConnected = true;
+      state.lastSyncAt = new Date().toISOString();
+      $('api-key-bar').hidden = true;
+      mergePendingIntoRecords();
+      saveLocalCache();
+      updateModeUI();
+      updatePinHint();
+      applySchoolSettings();
+      renderRosterAndDropdowns();
+      renderHistory();
+      updatePermissions();
+    }
+
+    async function refreshList() {
+      if (isOfflineMode()) {
+        mergePendingIntoRecords();
+        renderHistory();
+        return;
+      }
+      const res = await apiRequest('list');
+      state.records = Array.isArray(res.records) ? res.records : [];
+      mergePendingIntoRecords();
+      saveLocalCache();
+      renderHistory();
+    }
+
+    async function syncPendingChanges(button) {
+      if (state.forceOffline) {
+        state.forceOffline = false;
+        localStorage.removeItem(FORCE_OFFLINE_KEY);
+      }
+      if (!navigator.onLine) {
+        return message('Tiada sambungan internet dikesan pada peranti ini.', 'warn');
+      }
+      if (button) button.disabled = true;
+      let syncedCount = 0;
+
+      try {
+        if (state.syncQueue.rosterSettings) {
+          const rs = state.syncQueue.rosterSettings;
+          const res = await apiRequest('save_roster', {
+            pin: state.rolePin,
+            data: { members: rs.members, settings: rs.settings }
+          });
+          state.roster = Array.isArray(res.roster) ? res.roster : rs.members;
+          state.settings = { ...DEFAULT_SETTINGS, ...(res.settings || rs.settings) };
+          state.syncQueue.rosterSettings = null;
+          syncedCount++;
+          saveSyncQueue();
+        }
+
+        const remaining = [];
+        for (const item of state.syncQueue.minutes) {
+          try {
+            const action = isTempOfflineId(item.id) ? 'create' : 'update';
+            const res = await apiRequest(action, {
+              id: action === 'update' ? item.id : undefined,
+              role: item.role || 'secretary',
+              pin: state.rolePin,
+              data: { ...item.data, status: item.status, actor: item.actor }
+            });
+            const newId = res.id || (res.record && res.record.ID_Mesyuarat) || item.id;
+            if (isTempOfflineId(item.id) && newId !== item.id) {
+              delete state.fullRecordsCache[item.id];
+              if (state.currentId === item.id) state.currentId = newId;
+            }
+            if (res.record) {
+              state.fullRecordsCache[newId] = res.record;
+            }
+            syncedCount++;
+          } catch (err) {
+            remaining.push(item);
+            throw err;
+          }
+        }
+        state.syncQueue.minutes = remaining;
+        saveSyncQueue();
+
+        await bootstrapPortal();
+        message('Segerak selesai! ' + syncedCount + ' perubahan telah dihantar ke Google Sheets.');
+      } catch (err) {
+        saveSyncQueue();
+        message('Segerak terhenti (' + syncedCount + ' berjaya): ' + err.message, 'error');
+      } finally {
+        if (button) button.disabled = false;
+        updateModeUI();
+      }
+    }
+
+    function updatePinHint() {
+      const bits = [];
+      if (state.auth.apiKeyRequired) bits.push('API Key aktif');
+      if (state.auth.chairPinRequired) bits.push('PIN Pengerusi aktif');
+      if (state.auth.adminPinRequired) bits.push('PIN Admin aktif');
+      $('pin-status').textContent = bits.length
+        ? 'Keselamatan pelayan: ' + bits.join(' · ')
+        : 'Pemilih paparan sahaja; tetapkan API_KEY / PIN dalam Code.gs untuk kawalan akses pelayan.';
+    }
+
+    function showPinPrompt(role) {
+      $('pin-label').textContent = role === 'admin' ? 'PIN Admin diperlukan:' : 'PIN Guru Besar / Pengerusi diperlukan:';
+      $('pin-bar').hidden = false;
+      $('pin-bar').dataset.role = role;
+      $('pin-input').focus();
+    }
+
+    function collectFormData() {
+      return {
+        title: $('title').value.trim(),
+        meeting_number: $('meeting_number').value.trim(),
+        meeting_date: $('meeting_date').value,
+        meeting_time: $('meeting_time').value,
+        location: $('location').value.trim(),
+        chair: $('chair').value.trim(),
+        secretary: $('secretary').value.trim(),
+        secretary_position: $('secretary-position').value.trim(),
+        confirmation: $('confirmation').value.trim(),
+        matters: $('matters').value.trim(),
+        other: $('other').value.trim(),
+        next_date: $('next_date').value,
+        is_dummy: $('is_dummy').checked,
+        present: [...state.present],
+        absent: [...state.absent.entries()],
+        items: state.agendaItems.map(x => ({ ...x })),
+        audit: state.audit.map(x => ({ ...x })),
+        proposer: $('proposer').value,
+        supporter: $('supporter').value,
+        proposer_signature: state.signatures.proposer || '',
+        supporter_signature: state.signatures.supporter || ''
+      };
+    }
+
+    function loadFormData(data, recordId = null, status = 'Draf') {
+      state.currentId = recordId;
+      state.activeStatus = status || 'Draf';
+      $('title').value = data.title || '';
+      $('meeting_number').value = data.meeting_number || '';
+      $('meeting_date').value = safeDateIso(data.meeting_date);
+      $('meeting_time').value = safeTimeVal(data.meeting_time);
+      $('location').value = data.location || '';
+      $('chair').value = data.chair || '';
+      $('secretary').value = data.secretary || '';
+      $('secretary-position').value = data.secretary_position || '';
+      $('confirmation').value = data.confirmation || '';
+      $('matters').value = data.matters || '';
+      $('other').value = data.other || '';
+      $('next_date').value = safeDateIso(data.next_date);
+      $('is_dummy').checked = Boolean(data.is_dummy);
+
+      state.present = new Set(Array.isArray(data.present) ? data.present : []);
+      state.absent = new Map(Array.isArray(data.absent) ? data.absent : []);
+      state.agendaItems = Array.isArray(data.items) ? data.items.map(x => ({ ...x })) : [];
+      state.audit = Array.isArray(data.audit) ? data.audit.map(x => ({ ...x })) : [];
+      state.signatures = {
+        proposer: data.proposer_signature || '',
+        supporter: data.supporter_signature || ''
+      };
+
+      $('proposer').dataset.restore = data.proposer || '';
+      $('supporter').dataset.restore = data.supporter || '';
+
+      renderRosterAndDropdowns();
+      renderAllAgendaCards();
+      drawSignatureFromState('proposer');
+      drawSignatureFromState('supporter');
+      updateGeneratedLinks(data.doc_url || '', data.pdf_url || '');
+      updatePermissions();
+      setDirty(false);
+    }
+
+    function fillOptionsWithLegacy(select, placeholder, rosterNames, selectedValue) {
+      const targetVal = select.dataset.restore !== undefined ? select.dataset.restore : (selectedValue ?? select.value);
+      delete select.dataset.restore;
+      select.replaceChildren(new Option(placeholder, ''));
+      rosterNames.forEach(n => select.add(new Option(n, n)));
+      if (targetVal && !rosterNames.includes(targetVal)) {
+        select.add(new Option(targetVal + ' (tiada dalam senarai ahli)', targetVal));
+      }
+      select.value = targetVal || '';
+    }
+
+    function renderRosterAndDropdowns() {
+      const names = state.roster.map(x => x.name);
+
+      const attSel = $('attendees');
+      attSel.replaceChildren(new Option('Pilih ahli', ''));
+      names.filter(n => !state.present.has(n)).forEach(n => attSel.add(new Option(n, n)));
+
+      const absSel = $('absentees');
+      absSel.replaceChildren(new Option('Pilih ahli', ''));
+      names.filter(n => !state.absent.has(n)).forEach(n => absSel.add(new Option(n, n)));
+
+      fillOptionsWithLegacy($('proposer'), 'Pilih nama ahli', names);
+      fillOptionsWithLegacy($('supporter'), 'Pilih nama ahli', names);
+
+      document.querySelectorAll('.officer-select').forEach(sel => {
+        const idx = Number(sel.dataset.index);
+        const currentVal = state.agendaItems[idx] ? state.agendaItems[idx].officer : sel.value;
+        fillOptionsWithLegacy(sel, 'Pilih pegawai', names, currentVal);
+      });
+
+      const renderSelectedList = (elId, entries, onRemove) => {
+        const ul = $(elId);
+        ul.replaceChildren();
+        entries.forEach(([key, label]) => {
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.textContent = label;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'danger';
+          btn.textContent = 'Buang';
+          btn.onclick = () => { onRemove(key); renderRosterAndDropdowns(); setDirty(true); };
+          li.append(span, btn);
+          ul.append(li);
+        });
+      };
+
+      renderSelectedList('selected-attendees', [...state.present].map(n => [n, n]), n => state.present.delete(n));
+      renderSelectedList('selected-absentees', [...state.absent.entries()].map(([n, r]) => [n, n + ' — ' + r]), n => state.absent.delete(n));
+
+      const rList = $('roster-list');
+      rList.replaceChildren();
+      if (!state.roster.length) {
+        const li = document.createElement('li');
+        li.className = 'empty';
+        li.textContent = 'Belum ada ahli didaftarkan. Tambah nama ahli di atas.';
+        rList.append(li);
+      } else {
+        state.roster.forEach(member => {
+          const li = document.createElement('li');
+          const info = document.createElement('span');
+          info.textContent = member.name + (member.position ? ' · ' + member.position : '');
+          const actions = document.createElement('span');
+          actions.className = 'row-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'ghost';
+          editBtn.textContent = 'Ubah jawatan';
+          editBtn.onclick = () => {
+            const input = document.createElement('input');
+            input.value = member.position || '';
+            input.style.maxWidth = '240px';
+            input.style.padding = '7px 10px';
+            input.style.border = '1px solid #dce5e1';
+            input.style.borderRadius = '8px';
+            input.setAttribute('aria-label', 'Jawatan ' + member.name);
+            info.replaceWith(input);
+            editBtn.textContent = 'Simpan';
+            editBtn.onclick = async () => {
+              const nextMembers = state.roster.map(m => m.name === member.name ? { ...m, position: input.value.trim() } : m);
+              await saveRoster(nextMembers, state.settings, editBtn);
+            };
+            input.focus();
+          };
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'danger';
+          delBtn.textContent = 'Padam';
+          delBtn.onclick = () => askDelete(
+            'Padam ahli "' + member.name + '" daripada senarai ahli? Rekod minit lama masih mengekalkan nama tersebut.',
+            [],
+            btn => saveRoster(state.roster.filter(m => m.name !== member.name), state.settings, btn)
+          );
+
+          actions.append(editBtn, delBtn);
+          li.append(info, actions);
+          rList.append(li);
+        });
+      }
+
+      updatePermissions();
+    }
+
+    function createAgendaCardElement(item, index) {
+      const card = document.createElement('div');
+      card.className = 'agenda-card';
+      card.dataset.index = String(index);
+
+      const head = document.createElement('div');
+      head.className = 'agenda-card-head';
+      const title = document.createElement('strong');
+      title.textContent = 'Perkara ' + (index + 1);
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'danger';
+      removeBtn.textContent = 'Padam perkara';
+      removeBtn.onclick = () => {
+        state.agendaItems.splice(index, 1);
+        renderAllAgendaCards();
+        setDirty(true);
+      };
+      head.append(title, removeBtn);
+      card.append(head);
+
+      const grid = document.createElement('div');
+      grid.className = 'form-grid';
+      const names = state.roster.map(x => x.name);
+
+      const addField = (key, labelText, type = 'text', full = false) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'field' + (full ? ' full' : '');
+        const id = 'agenda-' + key + '-' + index;
+        const lab = document.createElement('label');
+        lab.htmlFor = id;
+        lab.textContent = labelText;
+
+        let el;
+        if (type === 'textarea') {
+          el = document.createElement('textarea');
+          el.value = item[key] || '';
+        } else if (type === 'select-officer') {
+          el = document.createElement('select');
+          el.className = 'officer-select';
+          el.dataset.index = String(index);
+          fillOptionsWithLegacy(el, 'Pilih pegawai', names, item.officer || '');
+        } else if (type === 'select-status') {
+          el = document.createElement('select');
+          ['Belum Mula', 'Dalam Tindakan', 'Selesai'].forEach(v => el.add(new Option(v, v)));
+          el.value = item.status || 'Belum Mula';
+        } else {
+          el = document.createElement('input');
+          el.type = type;
+          el.value = type === 'date' ? safeDateIso(item[key]) : (item[key] || '');
+        }
+
+        el.id = id;
+        const onUpdate = () => {
+          state.agendaItems[index][key] = el.value;
+          setDirty(true);
+        };
+        el.addEventListener('input', onUpdate);
+        el.addEventListener('change', onUpdate);
+
+        wrap.append(lab, el);
+        grid.append(wrap);
+      };
+
+      addField('name', 'Tajuk agenda *', 'text', true);
+      addField('discussion', 'Perbincangan', 'textarea', true);
+      addField('decision', 'Keputusan', 'textarea', true);
+      addField('action', 'Tindakan susulan', 'textarea', true);
+      addField('officer', 'Pegawai bertanggungjawab', 'select-officer');
+      addField('target', 'Tarikh sasaran', 'date');
+      addField('status', 'Status tindakan', 'select-status');
+
+      card.append(grid);
+      return card;
+    }
+
+    function renderAllAgendaCards() {
+      const box = $('agenda-items');
+      box.replaceChildren();
+      state.agendaItems.forEach((item, idx) => box.append(createAgendaCardElement(item, idx)));
+      updatePermissions();
+    }
+
+    function appendNewAgendaItem() {
+      const item = { name: '', discussion: '', decision: '', action: '', officer: '', target: '', status: 'Belum Mula' };
+      const idx = state.agendaItems.length;
+      state.agendaItems.push(item);
+      const card = createAgendaCardElement(item, idx);
+      $('agenda-items').append(card);
+      updatePermissions();
+      setDirty(true);
+      const firstInput = card.querySelector('input');
+      if (firstInput) firstInput.focus();
+    }
+
+    function updatePermissions() {
+      const role = $('role').value;
+      const hasRecord = Boolean(state.currentId);
+      const status = hasRecord ? state.activeStatus : 'Draf';
+      const locked = status === 'Dikunci';
+      const canEdit = role === 'admin' || (role === 'secretary' && !locked);
+      const offline = isOfflineMode();
+
+      $('admin-button').hidden = role !== 'admin';
+      $('review-actions').hidden = role === 'secretary' || !hasRecord;
+      $('approve-button').hidden = role !== 'chair' || status !== 'Menunggu Pengesahan';
+      $('unlock-button').hidden = role !== 'admin' || !locked;
+      $('save-draft').hidden = !canEdit;
+      $('submit-review').hidden = !canEdit;
+
+      $('generate-doc-button').title = offline ? 'Memerlukan sambungan internet (Mod Online)' : '';
+      $('generate-pdf-button').title = offline ? 'Memerlukan sambungan internet (Mod Online)' : '';
+
+      document.querySelectorAll('#minute-form input, #minute-form textarea, #minute-form select, #minute-form button').forEach(el => {
+        if (el.id === 'save-draft' || el.id === 'submit-review') return;
+        el.disabled = !canEdit;
+      });
+      ['proposer', 'supporter'].forEach(r => {
+        const canvas = $(r + '-signature');
+        canvas.style.pointerEvents = canEdit ? 'auto' : 'none';
+        canvas.style.opacity = canEdit ? '1' : '0.75';
+      });
+
+      const isQueued = hasRecord && state.syncQueue.minutes.some(m => m.id === state.currentId);
+      $('form-title').textContent = hasRecord
+        ? 'Minit · ' + status + (isQueued ? ' · Offline' : '') + (state.isDirty ? ' (belum disimpan)' : '')
+        : 'Sediakan minit mesyuarat';
+    }
+
+    function show(name) {
+      clearConfirmBox();
+      state.view = name;
+      ['document', 'form-panel', 'history-panel', 'admin-roster'].forEach(id => $(id).hidden = true);
+      const map = { preview: 'document', form: 'form-panel', history: 'history-panel', admin: 'admin-roster' };
+      $(map[name]).hidden = false;
+      $('view-label').textContent = {
+        preview: 'Pratonton dokumen',
+        form: 'Borang minit',
+        history: 'Sejarah minit',
+        admin: 'Pengurusan Admin'
+      }[name];
+      ['form-button', 'preview-button', 'history-button', 'admin-button'].forEach(id => {
+        $(id).classList.toggle('active', id === name + '-button');
+      });
+      if (name === 'preview') renderPreview();
+      if (name === 'history') renderHistory();
+      if (name === 'admin') renderRosterAndDropdowns();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function newMinute() {
+      if (state.isDirty && !confirm('Ada perubahan belum disimpan. Buang perubahan dan mula mesyuarat baharu?')) return;
+      clearLocalDraft();
+      loadFormData(blankData(), null, 'Draf');
+      show('form');
+      message('Mesyuarat baharu sedia diisi.');
+    }
+
+    function validateMinute(data) {
+      const missing = [];
+      if (!data.title) missing.push('nama / jenis mesyuarat');
+      if (!data.meeting_number) missing.push('nombor mesyuarat');
+      if (!data.meeting_date) missing.push('tarikh');
+      if (!data.meeting_time) missing.push('masa');
+      if (!data.location) missing.push('tempat');
+      if (!data.present.length) missing.push('kehadiran');
+      if (!data.items.length || data.items.some(x => !x.name.trim())) missing.push('agenda');
+      if (!data.proposer) missing.push('pencadang');
+      if (!data.supporter) missing.push('penyokong');
+      if (data.proposer && data.supporter && data.proposer === data.supporter) {
+        missing.push('penyokong mesti berbeza daripada pencadang');
+      }
+      return missing;
+    }
+
+    function saveMinuteLocally(status, role, actor, data) {
+      const id = state.currentId || generateOfflineId();
+      const nextAudit = [...(data.audit || []), {
+        at: formatAuditNow(),
+        actor: actor,
+        action: (status === 'Draf' ? 'Disimpan secara offline (Draf)' : 'Disimpan secara offline (Menunggu Pengesahan)')
+      }];
+      const savedData = { ...data, audit: nextAudit };
+      state.currentId = id;
+      state.activeStatus = status;
+      state.audit = nextAudit;
+
+      const idx = state.syncQueue.minutes.findIndex(m => m.id === id);
+      const entry = {
+        id,
+        role,
+        actor,
+        status,
+        data: savedData,
+        updatedAt: new Date().toISOString()
+      };
+      if (idx >= 0) state.syncQueue.minutes[idx] = entry;
+      else state.syncQueue.minutes.push(entry);
+
+      state.fullRecordsCache[id] = { ...savedData, ID_Mesyuarat: id, status };
+      mergePendingIntoRecords();
+      saveSyncQueue();
+      saveLocalCache();
+      clearLocalDraft();
+      setDirty(false);
+      renderHistory();
+      updatePermissions();
+      message('Disimpan secara OFFLINE dalam peranti. Klik "Segerakkan ke Google Sheets" apabila ada internet.', 'warn');
+    }
+
+    async function saveMinute(status, button) {
+      const role = $('role').value;
+      if (role === 'chair') return message('Gunakan paparan Setiausaha atau Admin untuk mengemas kini draf.', 'error');
+      if (state.currentId && state.activeStatus === 'Dikunci' && role !== 'admin') {
+        return message('Minit berkunci tidak boleh dipinda melalui paparan Setiausaha.', 'error');
+      }
+
+      const data = collectFormData();
+      if (data.proposer_signature.length > MAX_SIG_CHARS || data.supporter_signature.length > MAX_SIG_CHARS) {
+        return message('Saiz imej tanda tangan melebihi had sel Google Sheets. Sila padam dan lukis tanda tangan yang lebih ringkas.', 'error');
+      }
+
+      if (status === 'Menunggu Pengesahan') {
+        const missing = validateMinute(data);
+        if (missing.length) {
+          return message('Maklumat wajib belum lengkap: ' + missing.join(', ') + '.', 'error');
+        }
+      }
+
+      const actor = role === 'admin' ? 'Admin' : (data.secretary || 'Setiausaha');
+
+      if (isOfflineMode()) {
+        saveMinuteLocally(status, role, actor, data);
+        return;
+      }
+
+      button.disabled = true;
+      try {
+        const action = (state.currentId && !isTempOfflineId(state.currentId)) ? 'update' : 'create';
+        const res = await apiRequest(action, {
+          id: action === 'update' ? state.currentId : undefined,
+          role,
+          pin: state.rolePin,
+          data: { ...data, status, actor }
+        });
+        const rec = res.record || {};
+        const oldId = state.currentId;
+        const newId = res.id || rec.ID_Mesyuarat || state.currentId;
+        state.currentId = newId;
+        state.activeStatus = rec.status || status;
+        state.audit = Array.isArray(rec.audit) ? rec.audit : state.audit;
+
+        state.syncQueue.minutes = state.syncQueue.minutes.filter(m => m.id !== oldId && m.id !== newId);
+        if (oldId && isTempOfflineId(oldId)) delete state.fullRecordsCache[oldId];
+        state.fullRecordsCache[newId] = { ...data, ...rec, ID_Mesyuarat: newId };
+        saveSyncQueue();
+
+        updateGeneratedLinks(rec.doc_url || state.links.docUrl, rec.pdf_url || state.links.pdfUrl);
+        clearLocalDraft();
+        setDirty(false);
+        await refreshList();
+        updatePermissions();
+        message(res.message || 'Minit berjaya disimpan ke Google Sheets.');
+      } catch (err) {
+        if (err.isNetwork) {
+          saveMinuteLocally(status, role, actor, data);
+        } else {
+          message('Simpanan gagal: ' + err.message, 'error');
+        }
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function changeStatus(targetStatus, button) {
+      if (!state.currentId) return message('Pilih rekod dahulu.', 'error');
+      if (isOfflineMode() || isTempOfflineId(state.currentId)) {
+        return message('Pengesahan & kunci minit memerlukan sambungan Online (Google Sheets). Segerakkan rekod dahulu.', 'warn');
+      }
+      button.disabled = true;
+      try {
+        const res = await apiRequest('change_status', {
+          id: state.currentId,
+          status: targetStatus,
+          pin: state.rolePin,
+          actor: targetStatus === 'Draf' ? 'Admin' : ($('chair').value.trim() || 'Guru Besar / Pengerusi')
+        });
+        const rec = res.record || {};
+        state.activeStatus = rec.status || targetStatus;
+        state.audit = Array.isArray(rec.audit) ? rec.audit : state.audit;
+        state.fullRecordsCache[state.currentId] = { ...state.fullRecordsCache[state.currentId], ...rec };
+        await refreshList();
+        updatePermissions();
+        message(res.message || 'Status minit dikemas kini.');
+      } catch (err) {
+        message('Perubahan status gagal: ' + err.message, 'error');
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function saveRosterLocally(nextMembers, nextSettings) {
+      state.roster = nextMembers;
+      state.settings = { ...DEFAULT_SETTINGS, ...nextSettings };
+      state.pendingLogoUpload = null;
+      state.syncQueue.rosterSettings = {
+        members: nextMembers,
+        settings: state.settings,
+        updatedAt: new Date().toISOString()
+      };
+      saveSyncQueue();
+      saveLocalCache();
+      applySchoolSettings();
+      renderRosterAndDropdowns();
+      message('Senarai ahli / tetapan disimpan secara OFFLINE. Klik "Segerakkan ke Google Sheets" apabila ada internet.', 'warn');
+      return true;
+    }
+
+    async function saveRoster(nextMembers, nextSettings, button) {
+      if (isOfflineMode()) {
+        return saveRosterLocally(nextMembers, nextSettings);
+      }
+      button.disabled = true;
+      try {
+        const res = await apiRequest('save_roster', {
+          pin: state.rolePin,
+          data: { members: nextMembers, settings: nextSettings }
+        });
+        state.roster = Array.isArray(res.roster) ? res.roster : nextMembers;
+        state.settings = { ...DEFAULT_SETTINGS, ...(res.settings || nextSettings) };
+        state.pendingLogoUpload = null;
+        state.syncQueue.rosterSettings = null;
+        saveSyncQueue();
+        saveLocalCache();
+        applySchoolSettings();
+        renderRosterAndDropdowns();
+        message(res.message || 'Senarai ahli dan tetapan berjaya disimpan.');
+        return true;
+      } catch (err) {
+        if (err.isNetwork) {
+          return saveRosterLocally(nextMembers, nextSettings);
+        }
+        message('Gagal menyimpan ahli / tetapan: ' + err.message, 'error');
+        return false;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function deleteRecords(selectedRecords, action, button) {
+      const ids = selectedRecords.map(r => String(r.ID_Mesyuarat || '').trim()).filter(Boolean);
+      if (!ids.length) return message('Tiada ID_Mesyuarat sah untuk dipadam.', 'error');
+
+      if (ids.every(isTempOfflineId)) {
+        state.syncQueue.minutes = state.syncQueue.minutes.filter(m => !ids.includes(m.id));
+        ids.forEach(id => { delete state.fullRecordsCache[id]; });
+        state.records = state.records.filter(r => !ids.includes(r.ID_Mesyuarat));
+        if (ids.includes(state.currentId)) {
+          clearLocalDraft();
+          loadFormData(blankData(), null, 'Draf');
+        }
+        saveSyncQueue();
+        saveLocalCache();
+        renderHistory();
+        return message('Rekod offline berjaya dipadam daripada peranti.');
+      }
+
+      if (isOfflineMode()) {
+        return message('Pemadaman rekod Google Sheets memerlukan sambungan Online.', 'warn');
+      }
+
+      button.disabled = true;
+      try {
+        const res = action === 'delete_dummy'
+          ? await apiRequest('delete_dummy', { ids, pin: state.rolePin })
+          : await apiRequest('delete', { id: ids[0], pin: state.rolePin });
+
+        ids.forEach(id => { delete state.fullRecordsCache[id]; });
+        state.syncQueue.minutes = state.syncQueue.minutes.filter(m => !ids.includes(m.id));
+        saveSyncQueue();
+
+        if (ids.includes(state.currentId)) {
+          clearLocalDraft();
+          loadFormData(blankData(), null, 'Draf');
+        }
+        await refreshList();
+        message(res.message || 'Pemadaman berjaya.');
+      } catch (err) {
+        message('Pemadaman gagal: ' + err.message, 'error');
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function askDelete(text, items, onConfirm) {
+      state.pendingDelete = onConfirm;
+      $('confirm-text').textContent = text;
+      const list = $('confirm-records');
+      list.replaceChildren();
+      items.forEach(r => {
+        const li = document.createElement('li');
+        li.textContent = (r.title || 'Mesyuarat tanpa tajuk') + ' · ' + dateLabel(r.meeting_date) + ' · ID: ' + r.ID_Mesyuarat;
+        list.append(li);
+      });
+      $('confirm-box').hidden = false;
+      $('confirm-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderHistory() {
+      const list = $('history-list');
+      list.replaceChildren();
+      const total = state.records.length;
+      const dummyRecords = state.records.filter(r => r.is_dummy);
+      const offlineCount = state.records.filter(r => r.pending_sync).length;
+      $('record-count').textContent =
+        total + ' rekod' +
+        (offlineCount ? ' · ' + offlineCount + ' belum sync' : '') +
+        (dummyRecords.length ? ' · ' + dummyRecords.length + ' bertanda ujian / dummy' : '');
+      $('delete-dummy-button').hidden = $('role').value !== 'admin' || dummyRecords.length === 0;
+
+      const q = $('history-search').value.trim().toLocaleLowerCase('ms-MY');
+      const filter = $('history-status-filter').value;
+
+      const matches = state.records.filter(r => {
+        if (filter === 'dummy' && !r.is_dummy) return false;
+        if (filter === 'offline' && !r.pending_sync) return false;
+        if (filter !== 'all' && filter !== 'dummy' && filter !== 'offline' && r.status !== filter) return false;
+        if (!q) return true;
+        return [r.title, r.meeting_number, r.meeting_date, r.location, r.status, r.search_text]
+          .join(' ').toLocaleLowerCase('ms-MY').includes(q);
+      });
+
+      if (!matches.length) {
+        const li = document.createElement('li');
+        li.className = 'empty';
+        li.textContent = 'Tiada rekod sepadan.';
+        list.append(li);
+        return;
+      }
+
+      matches.forEach(rec => {
+        const li = document.createElement('li');
+        const info = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = (rec.title || 'Mesyuarat tanpa tajuk') + ' · ' + (rec.meeting_number || 'Tiada nombor');
+
+        const chip = document.createElement('span');
+        chip.className = 'status-chip' + (rec.status === 'Dikunci' ? ' locked' : rec.status === 'Menunggu Pengesahan' ? ' pending' : '');
+        chip.textContent = rec.status;
+        strong.append(chip);
+
+        if (rec.pending_sync) {
+          const oChip = document.createElement('span');
+          oChip.className = 'status-chip offline';
+          oChip.textContent = 'Belum Sync';
+          strong.append(oChip);
+        }
+
+        if (rec.is_dummy) {
+          const dChip = document.createElement('span');
+          dChip.className = 'status-chip dummy';
+          dChip.textContent = 'Ujian / Dummy';
+          strong.append(dChip);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'history-meta';
+        const cachedNote = state.fullRecordsCache[rec.ID_Mesyuarat] ? ' · Sedia Offline' : '';
+        meta.textContent = dateLabel(rec.meeting_date) + (rec.meeting_time ? ' · ' + rec.meeting_time : '') + (rec.location ? ' · ' + rec.location : '') + cachedNote;
+        info.append(strong, meta);
+
+        if (rec.doc_url || rec.pdf_url) {
+          const linkRow = document.createElement('div');
+          linkRow.className = 'history-links';
+          if (rec.doc_url) {
+            const a = document.createElement('a');
+            a.href = rec.doc_url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = 'Google Docs';
+            linkRow.append(a);
+          }
+          if (rec.pdf_url) {
+            const a = document.createElement('a');
+            a.href = rec.pdf_url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = 'PDF';
+            linkRow.append(a);
+          }
+          info.append(linkRow);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'row-actions';
+
+        const fetchFullRecord = async () => {
+          if (rec.pending_sync && state.fullRecordsCache[rec.ID_Mesyuarat]) {
+            return state.fullRecordsCache[rec.ID_Mesyuarat];
+          }
+          if (isOfflineMode()) {
+            const cached = state.fullRecordsCache[rec.ID_Mesyuarat];
+            if (!cached) {
+              throw new Error('Rekod ini belum disimpan dalam cache peranti. Buka sekali semasa Online untuk akses offline.');
+            }
+            return cached;
+          }
+          try {
+            const res = await apiRequest('get', { id: rec.ID_Mesyuarat });
+            if (!res.record) throw new Error('Rekod penuh tidak ditemui.');
+            state.fullRecordsCache[rec.ID_Mesyuarat] = res.record;
+            saveLocalCache();
+            return res.record;
+          } catch (err) {
+            if (err.isNetwork && state.fullRecordsCache[rec.ID_Mesyuarat]) {
+              return state.fullRecordsCache[rec.ID_Mesyuarat];
+            }
+            throw err;
+          }
+        };
+
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'ghost';
+        openBtn.textContent = 'Buka';
+        openBtn.onclick = async () => {
+          if (state.isDirty && !confirm('Ada perubahan belum disimpan. Buka rekod lain?')) return;
+          openBtn.disabled = true;
+          try {
+            const full = await fetchFullRecord();
+            clearLocalDraft();
+            loadFormData(full, full.ID_Mesyuarat || rec.ID_Mesyuarat, full.status || rec.status);
+            show('form');
+            message('Rekod dibuka: ' + (full.status || rec.status) + (rec.pending_sync ? ' (versi offline)' : '') + '.');
+          } catch (err) {
+            message('Rekod tidak dapat dibuka: ' + err.message, 'error');
+          } finally {
+            openBtn.disabled = false;
+          }
+        };
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'ghost';
+        copyBtn.textContent = 'Salin';
+        copyBtn.onclick = async () => {
+          if (state.isDirty && !confirm('Ada perubahan belum disimpan. Salin rekod ini sebagai mesyuarat baharu?')) return;
+          copyBtn.disabled = true;
+          try {
+            const full = await fetchFullRecord();
+            const clone = { ...blankData(), ...full };
+            clone.meeting_number = '';
+            clone.meeting_date = '';
+            clone.audit = [];
+            clone.proposer_signature = '';
+            clone.supporter_signature = '';
+            clone.doc_url = '';
+            clone.pdf_url = '';
+            clone.is_dummy = false;
+            clearLocalDraft();
+            loadFormData(clone, null, 'Draf');
+            setDirty(true);
+            show('form');
+            message('Salinan baharu disediakan. Isi nombor dan tarikh baharu.');
+          } catch (err) {
+            message('Gagal menyalin rekod: ' + err.message, 'error');
+          } finally {
+            copyBtn.disabled = false;
+          }
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'danger';
+        delBtn.textContent = 'Padam';
+        delBtn.hidden = $('role').value !== 'admin' && !isTempOfflineId(rec.ID_Mesyuarat);
+        delBtn.onclick = () => askDelete(
+          isTempOfflineId(rec.ID_Mesyuarat)
+            ? 'Padam rekod draf offline ini daripada peranti?'
+            : 'Padam rekod minit ini secara kekal beserta fail Google Docs / PDF berkaitan?',
+          [rec],
+          btn => deleteRecords([rec], 'delete', btn)
+        );
+
+        actions.append(openBtn, copyBtn, delBtn);
+        li.append(info, actions);
+        list.append(li);
+      });
+    }
+
+    function renderPreview() {
+      const d = collectFormData();
+      const status = state.currentId ? state.activeStatus : 'Belum disimpan';
+      const tag = $('sample-tag');
+      tag.textContent = d.is_dummy ? status.toUpperCase() + ' · REKOD UJIAN / DUMMY' : (state.currentId ? status.toUpperCase() : 'PRATONTON BELUM DISIMPAN');
+      tag.classList.toggle('dummy', d.is_dummy);
+
+      const setTxt = (id, val) => { $(id).textContent = val || '—'; };
+      setTxt('doc-meeting-name', d.title);
+      setTxt('doc-number', d.meeting_number);
+      setTxt('doc-date', dateLabel(d.meeting_date));
+      setTxt('doc-time', d.meeting_time);
+      setTxt('doc-location', d.location);
+      setTxt('doc-status', status);
+      setTxt('doc-confirmation', d.confirmation);
+      setTxt('doc-matters', d.matters);
+      setTxt('doc-other', d.other);
+      setTxt('doc-next', dateLabel(d.next_date));
+      setTxt('doc-proposer', d.proposer);
+      setTxt('doc-supporter', d.supporter);
+      setTxt('doc-secretary', d.secretary);
+      setTxt('doc-secretary-position', d.secretary_position);
+      setTxt('doc-chair', d.chair);
+
+      const fillList = (id, items) => {
+        const ul = $(id);
+        ul.replaceChildren();
+        if (!items.length) {
+          const li = document.createElement('li');
+          li.textContent = '—';
+          ul.append(li);
+          return;
+        }
+        items.forEach(txt => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          ul.append(li);
+        });
+      };
+
+      fillList('doc-attendees', d.present);
+      fillList('doc-absentees', d.absent.map(([n, r]) => n + (r ? ' — ' + r : '')));
+      fillList('doc-audit', d.audit.map(x => [x.at, x.actor, x.action].filter(Boolean).join(' · ')));
+
+      const agendaBox = $('doc-agenda');
+      agendaBox.replaceChildren();
+      if (!d.items.length) {
+        const p = document.createElement('p');
+        p.textContent = '—';
+        agendaBox.append(p);
+      } else {
+        d.items.forEach((item, i) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'agenda-item';
+          const h = document.createElement('strong');
+          h.textContent = '5.' + (i + 1) + ' ' + (item.name || 'Perkara tanpa tajuk');
+          wrap.append(h);
+          [
+            'Perbincangan: ' + (item.discussion || '—'),
+            'Keputusan: ' + (item.decision || '—'),
+            'Tindakan susulan: ' + (item.action || '—'),
+            'Pegawai bertanggungjawab: ' + (item.officer || '—') + ' · Tarikh sasaran: ' + dateLabel(item.target) + ' · Status: ' + (item.status || 'Belum Mula')
+          ].forEach(line => {
+            const p = document.createElement('p');
+            p.textContent = line;
+            wrap.append(p);
+          });
+          agendaBox.append(wrap);
+        });
+      }
+
+      ['proposer', 'supporter'].forEach(role => {
+        const img = $('doc-' + role + '-sig-img');
+        const url = state.signatures[role];
+        if (url) {
+          img.src = url;
+          img.hidden = false;
+        } else {
+          img.removeAttribute('src');
+          img.hidden = true;
+        }
+      });
+    }
+
+    function drawSignatureFromState(role) {
+      const canvas = $(role + '-signature');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const url = state.signatures[role];
+      updateSigHint(role, url);
+      if (!url || !url.startsWith('data:image/png')) return;
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      };
+      img.src = url;
+    }
+
+    function updateSigHint(role, url) {
+      const hint = $(role + '-sig-hint');
+      hint.textContent = url
+        ? 'Tanda tangan disimpan (' + Math.round(url.length / 1024) + ' KB / had 47 KB).'
+        : 'Biarkan kosong jika mahu tanda tangan basah selepas dicetak.';
+    }
+
+    function setupSignatureCanvas(role) {
+      const canvas = $(role + '-signature');
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      const getPoint = e => {
+        const r = canvas.getBoundingClientRect();
+        return [(e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height];
+      };
+
+      const commitSignature = () => {
+        const dataUrl = canvas.toDataURL('image/png');
+        if (dataUrl.length > MAX_SIG_CHARS) {
+          message('Tanda tangan terlalu kompleks untuk disimpan dalam sel Google Sheets. Sila padam dan lukis lebih ringkas.', 'warn');
+        }
+        state.signatures[role] = dataUrl;
+        updateSigHint(role, dataUrl);
+        setDirty(true);
+      };
+
+      canvas.addEventListener('pointerdown', e => {
+        if (canvas.style.pointerEvents === 'none') return;
+        e.preventDefault();
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        const [x, y] = getPoint(e);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 0.1, y + 0.1);
+        ctx.strokeStyle = '#172b38';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!drawing) return;
+        e.preventDefault();
+        const [x, y] = getPoint(e);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      });
+
+      const stop = () => {
+        if (!drawing) return;
+        drawing = false;
+        commitSignature();
+      };
+      canvas.addEventListener('pointerup', stop);
+      canvas.addEventListener('pointercancel', stop);
+
+      document.querySelector('[data-clear-signature="' + role + '"]').addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        state.signatures[role] = '';
+        updateSigHint(role, '');
+        setDirty(true);
+      });
+    }
+
+    async function generateFile(kind, button) {
+      if (isOfflineMode()) {
+        return message('Penjanaan Google Docs / PDF Drive memerlukan sambungan internet. Gunakan butang "Cetak / Simpan PDF" untuk cetak secara offline.', 'warn');
+      }
+      if (!state.currentId || isTempOfflineId(state.currentId)) {
+        return message('Simpan atau segerakkan rekod ke Google Sheets dahulu sebelum menjana Google Docs / PDF.', 'error');
+      }
+      if (state.isDirty) {
+        return message('Ada perubahan belum disimpan. Sila klik "Simpan draf" dahulu supaya dokumen terjana mengandungi data terkini.', 'warn');
+      }
+
+      button.disabled = true;
+      try {
+        const res = await apiRequest(kind === 'doc' ? 'generateDoc' : 'generatePdf', { id: state.currentId });
+        updateGeneratedLinks(res.docUrl || res.documentUrl || state.links.docUrl, res.pdfUrl || state.links.pdfUrl);
+        await refreshList();
+        message(res.message || 'Dokumen berjaya dijana.');
+      } catch (err) {
+        message('Dokumen tidak dapat dijana: ' + err.message, 'error');
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function printMinute() {
+      const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        return message('Tetingkap pratonton disekat. Benarkan pop-up untuk halaman ini dalam tetapan pelayar, atau gunakan Ctrl+P.', 'error');
+      }
+      try {
+        renderPreview();
+        const copy = $('document').cloneNode(true);
+        copy.removeAttribute('hidden');
+        copy.removeAttribute('id');
+        const safeTitle = esc(collectFormData().title || 'Minit Mesyuarat');
+        const printCss = `@page{size:A4 portrait;margin:16mm}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:"Plus Jakarta Sans",Arial,sans-serif;color:#172b38;background:#fff;font-size:10pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}.document{width:100%;max-width:178mm;margin:0 auto;padding:0;overflow-wrap:anywhere}.sample-tag{display:inline-block;background:#eaf5f1;color:#286554;border:1px solid #cce7dc;border-radius:4px;padding:3px 7px;font-size:8pt;font-weight:800;margin-bottom:10mm}.sample-tag.dummy{background:#fff8e6;border-color:#f0d998;color:#7a5600}.doc-head{display:flex;align-items:center;justify-content:center;gap:15px;padding-bottom:12px;border-bottom:2px solid #172b38;text-align:center;break-inside:avoid}.school-logo,.school-crest{width:19mm;height:19mm;object-fit:contain;flex:none}.school-name{font-size:12pt;font-weight:800;text-transform:uppercase;line-height:1.3}.school-location{font-size:9pt;margin-top:3px}.doc-title{text-align:center;margin:17px 0 4px;font-size:15pt;text-transform:uppercase}.meeting-name{text-align:center;font-size:11pt;font-weight:800;margin:0 0 18px;text-transform:uppercase}.doc-meta{width:100%;border-collapse:collapse;margin-bottom:15px}.doc-meta th,.doc-meta td{text-align:left;vertical-align:top;padding:3px 6px 3px 0}.doc-meta th{width:38mm;font-weight:800}.doc-meta td:before{content:': ';font-weight:700;margin-right:6px}.doc-section{margin-top:15px;break-inside:auto}.doc-section h3{font-size:10pt;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid #dce4e1;text-transform:uppercase;break-after:avoid}.doc-section p{margin:0 0 5px;white-space:pre-wrap}.name-list,.audit-list{margin:0;padding-left:23px}.name-list li,.audit-list li{padding:1px 0;break-inside:avoid}.agenda-item{margin:0 0 10px;break-inside:auto}.agenda-item strong{display:block;margin-bottom:3px;break-after:avoid}.agenda-item p{break-inside:avoid}.signatures{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:25px;break-inside:avoid}.signature{min-width:0;break-inside:avoid}.signature-line{border-bottom:1px solid #172b38;height:49px;margin:7px 0 5px;display:flex;align-items:flex-end}.signature-line img{max-width:100%;max-height:46px;object-fit:contain}.print-toolbar{display:flex;justify-content:center;gap:12px;align-items:center;margin:0 auto 20px;max-width:210mm;font:600 13px "Plus Jakarta Sans",Arial,sans-serif}.print-toolbar button{background:#147b70;color:#fff;border:0;border-radius:9px;padding:11px 18px;font:inherit;cursor:pointer}@media screen{body{background:#edf1ee;padding:24px}.document{background:#fff;max-width:210mm;padding:16mm;box-shadow:0 8px 32px #172b3822}}@media print{body{background:#fff}.print-toolbar{display:none!important}.document{max-width:178mm;padding:0;box-shadow:none}}`;
+
+        printWindow.document.open();
+        printWindow.document.write('<!doctype html><html lang="ms"><head><meta charset="UTF-8"><title>' + safeTitle + ' — Cetak</title><style>' + printCss + '</style></head><body><header class="print-toolbar"><span>Pratonton minit mesyuarat</span><button id="popup-print" type="button">Cetak / Simpan PDF</button></header><main>' + copy.outerHTML + '</main></body></html>');
+        printWindow.document.close();
+
+        printWindow.document.getElementById('popup-print').addEventListener('click', () => {
+          printWindow.focus();
+          printWindow.print();
+        });
+
+        const triggerPrint = async () => {
+          const timeout = new Promise(resolve => setTimeout(resolve, 1000));
+          const imgsReady = Promise.all(Array.from(printWindow.document.images).map(img =>
+            img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; })
+          ));
+          await Promise.race([imgsReady, timeout]);
+          if (!printWindow.closed) {
+            printWindow.focus();
+            printWindow.print();
+          }
+        };
+        if (printWindow.document.readyState === 'complete') triggerPrint();
+        else printWindow.addEventListener('load', triggerPrint, { once: true });
+      } catch (err) {
+        printWindow.close();
+        message('Pratonton cetak gagal disediakan. Gunakan arahan Cetak (Ctrl+P) pelayar.', 'error');
+      }
+    }
+
+    $('mode-toggle-btn').onclick = async () => {
+      if (!isOfflineMode()) {
+        state.forceOffline = true;
+        localStorage.setItem(FORCE_OFFLINE_KEY, '1');
+        updateModeUI();
+        message('Mod Offline diaktifkan. Semua simpanan akan disimpan dalam peranti ini sehingga anda sambung semula.', 'warn');
+      } else {
+        state.forceOffline = false;
+        localStorage.removeItem(FORCE_OFFLINE_KEY);
+        if (!navigator.onLine) {
+          updateModeUI();
+          return message('Peranti masih tiada capaian internet. Kekal dalam Mod Offline.', 'warn');
+        }
+        message('Menyambung semula ke Google Sheets…');
+        try {
+          await bootstrapPortal();
+          message('Berjaya disambungkan ke Mod Online (Google Sheets).');
+        } catch (err) {
+          state.onlineConnected = false;
+          updateModeUI();
+          message('Tidak dapat menyambung ke Google Sheets. Kekal dalam Mod Offline.', 'warn');
+        }
+      }
+    };
+
+    $('sync-now-btn').onclick = e => syncPendingChanges(e.currentTarget);
+
+    window.addEventListener('online', async () => {
+      if (state.forceOffline) return;
+      try {
+        await bootstrapPortal();
+        message('Sambungan internet dipulihkan. Mod Online aktif.');
+      } catch {}
+    });
+
+    window.addEventListener('offline', () => {
+      state.onlineConnected = false;
+      updateModeUI();
+      message('Sambungan internet terputus. Portal bertukar ke Mod Offline secara automatik.', 'warn');
+    });
+
+    $('new-button').onclick = newMinute;
+    $('form-button').onclick = () => show('form');
+    $('preview-button').onclick = () => show('preview');
+    $('admin-button').onclick = () => show('admin');
+    $('print-button').onclick = printMinute;
+    $('history-button').onclick = async () => {
+      show('history');
+      if (isOfflineMode()) {
+        renderHistory();
+        return message('Memaparkan sejarah daripada simpanan peranti (Mod Offline).', 'warn');
+      }
+      try {
+        await refreshList();
+        message('Sejarah rekod dikemas kini.');
+      } catch (err) {
+        renderHistory();
+        message('Memaparkan sejarah daripada cache peranti (Offline).', 'warn');
+      }
+    };
+
+    $('generate-doc-button').onclick = e => generateFile('doc', e.currentTarget);
+    $('generate-pdf-button').onclick = e => generateFile('pdf', e.currentTarget);
+
+    $('add-attendee').onclick = () => {
+      const n = $('attendees').value;
+      if (!n) return message('Pilih nama ahli dahulu.', 'error');
+      state.present.add(n);
+      state.absent.delete(n);
+      renderRosterAndDropdowns();
+      setDirty(true);
+    };
+
+    $('add-absentee').onclick = () => {
+      const n = $('absentees').value;
+      const r = $('absence-reason').value.trim();
+      if (!n || !r) return message('Pilih ahli dan isi sebab ketidakhadiran.', 'error');
+      state.absent.set(n, r);
+      state.present.delete(n);
+      $('absence-reason').value = '';
+      renderRosterAndDropdowns();
+      setDirty(true);
+    };
+
+    $('add-agenda').onclick = appendNewAgendaItem;
+    $('save-draft').onclick = e => saveMinute('Draf', e.currentTarget);
+    $('minute-form').addEventListener('submit', e => {
+      e.preventDefault();
+      saveMinute('Menunggu Pengesahan', $('submit-review'));
+    });
+
+    $('minute-form').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') {
+        e.preventDefault();
+      }
+    });
+
+    FORM_FIELDS.forEach(id => {
+      $(id).addEventListener('input', () => setDirty(true));
+      $(id).addEventListener('change', () => setDirty(true));
+    });
+    ['is_dummy', 'proposer', 'supporter'].forEach(id => {
+      $(id).addEventListener('change', () => setDirty(true));
+    });
+
+    $('approve-button').onclick = e => changeStatus('Dikunci', e.currentTarget);
+    $('unlock-button').onclick = e => changeStatus('Draf', e.currentTarget);
+
+    $('history-search').oninput = renderHistory;
+    $('history-status-filter').onchange = renderHistory;
+
+    $('delete-dummy-button').onclick = () => {
+      const dummy = state.records.filter(r => r.is_dummy);
+      if (!dummy.length) return message('Tiada rekod bertanda dummy.', 'info');
+      askDelete(
+        'Padam pukal ' + dummy.length + ' rekod bertanda ujian / dummy ini secara kekal?',
+        dummy,
+        btn => deleteRecords(dummy, 'delete_dummy', btn)
+      );
+    };
+
+    $('roster-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = $('new-member').value.trim();
+      const position = $('new-position').value.trim();
+      if (!name) return;
+      if (state.roster.some(x => x.name.toLocaleLowerCase('ms-MY') === name.toLocaleLowerCase('ms-MY'))) {
+        return message('Nama ahli sudah wujud.', 'error');
+      }
+      const ok = await saveRoster([...state.roster, { name, position }], state.settings, e.submitter);
+      if (ok) {
+        $('new-member').value = '';
+        $('new-position').value = '';
+      }
+    });
+
+    $('school-logo-file').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 200;
+          const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          let dataUrl = canvas.toDataURL('image/png');
+          if (dataUrl.length > 38000) {
+            dataUrl = canvas.toDataURL('image/webp', 0.85);
+          }
+          if (dataUrl.length > 38000) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          }
+
+          if (dataUrl.length > 44000) {
+            e.target.value = '';
+            return message('Imej masih terlalu besar selepas dimampatkan. Cuba guna URL imej HTTPS.', 'error');
+          }
+
+          state.pendingLogoUpload = dataUrl;
+          const preview = $('admin-logo-preview');
+          preview.replaceChildren();
+          const prevImg = document.createElement('img');
+          prevImg.src = dataUrl;
+          prevImg.alt = 'Pratonton logo baharu';
+          preview.append(prevImg);
+          message('Logo berjaya dimampatkan (' + Math.round(dataUrl.length / 1024) + ' KB). Klik "Simpan tetapan" untuk menyimpan.');
+        };
+        img.onerror = () => message('Fail imej tidak dapat dibaca.', 'error');
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $('clear-logo-btn').onclick = () => {
+      state.pendingLogoUpload = '';
+      $('school-logo-url').value = '';
+      $('school-logo-file').value = '';
+      $('admin-logo-preview').innerHTML = SCHOOL_CREST_SVG;
+    };
+
+    $('save-settings').onclick = async e => {
+      const urlVal = sanitizeLogoUrl($('school-logo-url').value.trim());
+      const nextLogo = state.pendingLogoUpload !== null
+        ? state.pendingLogoUpload
+        : (urlVal || (/^data:image\//i.test(state.settings.logoUrl || '') ? state.settings.logoUrl : ''));
+      const nextSettings = {
+        label: $('portal-label').value.trim() || DEFAULT_SETTINGS.label,
+        schoolName: $('school-name-input').value.trim() || DEFAULT_SETTINGS.schoolName,
+        schoolLocation: $('school-location-input').value.trim() || DEFAULT_SETTINGS.schoolLocation,
+        logoUrl: nextLogo
+      };
+      await saveRoster(state.roster, nextSettings, e.currentTarget);
+    };
+
+    $('role').onchange = () => {
+      clearConfirmBox();
+      const role = $('role').value;
+      state.rolePin = '';
+      $('pin-bar').hidden = true;
+      if (!isOfflineMode() && ((role === 'admin' && state.auth.adminPinRequired) || (role === 'chair' && state.auth.chairPinRequired))) {
+        showPinPrompt(role);
+      }
+      if (role !== 'admin' && state.view === 'admin') show('form');
+      updatePermissions();
+      renderHistory();
+      message('Paparan ' + $('role').selectedOptions[0].text + ' dipilih.');
+    };
+
+    $('pin-verify-btn').onclick = async () => {
+      const role = $('pin-bar').dataset.role || $('role').value;
+      const pin = $('pin-input').value.trim();
+      try {
+        await apiRequest('verify_pin', { role, pin });
+        state.rolePin = pin;
+        $('pin-input').value = '';
+        $('pin-bar').hidden = true;
+        message('PIN disahkan untuk paparan ' + role.toUpperCase() + '.');
+      } catch (err) {
+        message(err.message, 'error');
+      }
+    };
+
+    $('pin-cancel-btn').onclick = () => {
+      $('role').value = 'secretary';
+      state.rolePin = '';
+      $('pin-input').value = '';
+      $('pin-bar').hidden = true;
+      updatePermissions();
+      renderHistory();
+    };
+
+    $('api-key-save').onclick = async () => {
+      state.apiKey = $('api-key-input').value.trim();
+      sessionStorage.setItem(API_KEY_STORAGE, state.apiKey);
+      try {
+        await bootstrapPortal();
+        message('Sambungan berjaya. Rekod portal sedia digunakan.');
+      } catch (err) {
+        message(err.message, 'error');
+      }
+    };
+
+    $('restore-draft-btn').onclick = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY) || '{}');
+        if (parsed && parsed.data) {
+          loadFormData(parsed.data, parsed.currentId || null, parsed.data.status || 'Draf');
+          setDirty(true);
+          show('form');
+          message('Draf tempatan dipulihkan. Sila klik "Simpan draf" untuk menyimpannya.');
+        }
+      } catch {}
+      $('draft-recovery-banner').hidden = true;
+    };
+
+    $('discard-draft-btn').onclick = () => {
+      clearLocalDraft();
+      message('Draf tempatan telah dibuang.');
+    };
+
+    $('confirm-no').onclick = clearConfirmBox;
+    $('confirm-yes').onclick = async e => {
+      const fn = state.pendingDelete;
+      clearConfirmBox();
+      if (fn) await fn(e.currentTarget);
+    };
+
+    window.addEventListener('beforeprint', renderPreview);
+    window.addEventListener('beforeunload', e => {
+      if (state.isDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    ['proposer', 'supporter'].forEach(setupSignatureCanvas);
+
+    async function init() {
+      loadLocalCache();
+      applySchoolSettings();
+      loadFormData(blankData(), null, 'Draf');
+      refreshIcons();
+      checkLocalDraft();
+      updateModeUI();
+
+      if (state.forceOffline || !navigator.onLine) {
+        state.ready = true;
+        state.onlineConnected = false;
+        updateModeUI();
+        renderRosterAndDropdowns();
+        renderHistory();
+        message('Portal berjalan dalam Mod Offline. Anda boleh isi borang, simpan draf, dan cetak seperti biasa.', 'warn');
+        return;
+      }
+
+      try {
+        await bootstrapPortal();
+        message('Mod Online aktif. Rekod portal dan senarai ahli disegerakkan ke peranti untuk kegunaan offline.');
+      } catch (err) {
+        state.ready = true;
+        state.onlineConnected = false;
+        updateModeUI();
+        renderRosterAndDropdowns();
+        renderHistory();
+        message('Tidak dapat menyambung ke Google Sheets. Portal bertukar ke Mod Offline menggunakan data simpanan peranti.', 'warn');
+      }
+    }
+
+    init();
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
